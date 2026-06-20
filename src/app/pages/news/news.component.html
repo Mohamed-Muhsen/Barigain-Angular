@@ -1,0 +1,111 @@
+<section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-card">
+    <div class="newsletter-content">
+      <span class="newsletter-eyebrow">
+        <span class="newsletter-dot"></span>
+        Newsletter
+      </span>
+
+      <h2 class="newsletter-title" id="newsletter-title">
+        Join the <span>Barigain</span> Community
+      </h2>
+
+      <p class="newsletter-desc">
+        Get product updates, offers and healthy snack news.
+      </p>
+    </div>
+
+    <form
+      class="newsletter-form"
+      [formGroup]="newsletterForm"
+      (ngSubmit)="subscribe()"
+      [attr.aria-busy]="isLoading ? 'true' : 'false'"
+      novalidate
+      autocomplete="on"
+    >
+      <label class="visually-hidden" for="newsletter-email">
+        Email address
+      </label>
+
+      <div class="input-shell">
+        <span class="input-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M4 6.5h16v11H4z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linejoin="round"
+            />
+            <path
+              d="m4.5 7 7.5 6 7.5-6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+
+        <input
+          id="newsletter-email"
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          required
+          inputmode="email"
+          autocomplete="email"
+          spellcheck="false"
+          [attr.aria-invalid]="email.invalid && (email.touched || email.dirty) ? 'true' : 'false'"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="newsletter-btn"
+        [disabled]="isLoading || newsletterForm.invalid || newsletterForm.pending"
+      >
+        <span *ngIf="!isLoading">Subscribe</span>
+        <span *ngIf="isLoading">Subscribing...</span>
+
+        <svg viewBox="0 0 24 24" aria-hidden="true" *ngIf="!isLoading">
+          <path
+            d="M5 12h14m-6-6 6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <span class="btn-loader" *ngIf="isLoading"></span>
+      </button>
+    </form>
+
+    <div class="field-errors" *ngIf="email.touched && email.invalid">
+      <small *ngIf="email.hasError('required')">
+        Email is required.
+      </small>
+
+      <small *ngIf="email.hasError('email')">
+        Please enter a valid email address.
+      </small>
+    </div>
+
+    <div
+      class="newsletter-feedback"
+      *ngIf="message.text"
+      [ngClass]="message.type"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="feedback-icon">
+        {{ message.type === 'success' ? '✓' : '!' }}
+      </span>
+
+      <p>{{ message.text }}</p>
+    </div>
+  </div>
+</section>

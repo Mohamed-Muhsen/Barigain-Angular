@@ -1,0 +1,236 @@
+<app-navbar></app-navbar>
+
+<main class="career-page">
+  <section class="career-hero" role="region" aria-label="Career page banner">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+
+    <div class="career-hero-content">
+      <span class="section-eyebrow">
+        <span class="badge-dot"></span>
+        Careers
+      </span>
+
+      <h1>
+        Join the <span>Barigain</span> Team
+      </h1>
+
+      <p>
+        Interested in applying for a job? Send us your details and upload your
+        PDF CV. We’d love to hear from you.
+      </p>
+    </div>
+  </section>
+
+  <section class="career-section" aria-labelledby="careerHeading">
+    <div class="career-container">
+      <div class="career-info">
+        <span class="section-eyebrow">
+          <span class="badge-dot"></span>
+          Application Form
+        </span>
+
+        <h2 id="careerHeading">
+          Career <span>Barigain</span>
+        </h2>
+
+        <p class="career-desc">
+          Fill in your information carefully and attach your CV as a PDF file.
+          Our team will review your application.
+        </p>
+
+        <div class="career-points">
+          <article>
+            <span>01</span>
+            <div>
+              <strong>Healthy Brand</strong>
+              <p>Work with a modern wellness and protein bar brand.</p>
+            </div>
+          </article>
+
+          <article>
+            <span>02</span>
+            <div>
+              <strong>Simple Application</strong>
+              <p>Submit your basic details and upload your CV in seconds.</p>
+            </div>
+          </article>
+
+          <article>
+            <span>03</span>
+            <div>
+              <strong>PDF CV Only</strong>
+              <p>Please upload a valid PDF CV, maximum size 2 MB.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="career-form-container">
+        <form [formGroup]="applyForm" (ngSubmit)="submit()" novalidate>
+          <div class="form-head">
+            <h3>Submit Application</h3>
+            <p>Complete the form below to apply.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+
+            <input
+              id="name"
+              type="text"
+              formControlName="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              [attr.aria-invalid]="f.name.invalid && f.name.touched ? 'true' : 'false'"
+            />
+
+            <div class="error" *ngIf="f.name.touched && f.name.hasError('required')">
+              Full name is required.
+            </div>
+
+            <div class="error" *ngIf="f.name.touched && f.name.hasError('minlength')">
+              Name must be at least 3 characters.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+
+            <input
+              id="phone"
+              type="tel"
+              formControlName="phone"
+              placeholder="01XXXXXXXXX"
+              autocomplete="tel"
+              inputmode="tel"
+              maxlength="11"
+              [attr.aria-invalid]="f.phone.invalid && f.phone.touched ? 'true' : 'false'"
+            />
+
+            <div class="error" *ngIf="f.phone.touched && f.phone.hasError('required')">
+              Phone number is required.
+            </div>
+
+            <div class="error" *ngIf="f.phone.touched && f.phone.hasError('pattern')">
+              Please enter a valid Egyptian phone number.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="you&#64;example.com"
+              autocomplete="email"
+              inputmode="email"
+              [attr.aria-invalid]="f.email.invalid && f.email.touched ? 'true' : 'false'"
+            />
+
+            <div class="error" *ngIf="f.email.touched && f.email.hasError('required')">
+              Email is required.
+            </div>
+
+            <div class="error" *ngIf="f.email.touched && f.email.hasError('email')">
+              Please enter a valid email.
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="city">City</label>
+
+              <input
+                id="city"
+                type="text"
+                formControlName="city"
+                placeholder="Enter your city"
+                autocomplete="address-level2"
+                [attr.aria-invalid]="f.city.invalid && f.city.touched ? 'true' : 'false'"
+              />
+
+              <div class="error" *ngIf="f.city.touched && f.city.hasError('required')">
+                City is required.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="area">Area</label>
+
+              <input
+                id="area"
+                type="text"
+                formControlName="area"
+                placeholder="Enter your area"
+                autocomplete="address-level3"
+                [attr.aria-invalid]="f.area.invalid && f.area.touched ? 'true' : 'false'"
+              />
+
+              <div class="error" *ngIf="f.area.touched && f.area.hasError('required')">
+                Area is required.
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group file-group">
+            <label for="pdf">Upload PDF CV</label>
+
+            <label class="file-upload" for="pdf">
+              <span class="file-icon">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+              </span>
+
+              <span class="file-copy">
+                <strong>{{ selectedFile ? selectedFile.name : 'Choose PDF file' }}</strong>
+                <small>PDF only, max size 2 MB</small>
+              </span>
+            </label>
+
+            <input
+              #cvInput
+              id="pdf"
+              type="file"
+              accept=".pdf,application/pdf"
+              (change)="onFileSelected($event)"
+            />
+
+            <div class="error" *ngIf="f.pdf.touched && f.pdf.hasError('required')">
+              PDF file is required.
+            </div>
+
+            <div class="error" *ngIf="f.pdf.touched && f.pdf.hasError('type')">
+              Only PDF files are allowed.
+            </div>
+
+            <div class="error" *ngIf="f.pdf.touched && f.pdf.hasError('size')">
+              Max size is 2 MB.
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+            <span *ngIf="!isSubmitting">Submit Application</span>
+            <span *ngIf="isSubmitting">Submitting...</span>
+
+            <svg viewBox="0 0 24 24" aria-hidden="true" *ngIf="!isSubmitting">
+              <path
+                d="M5 12h14m-6-6 6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <span class="btn-loader" *ngIf="isSubmitting"></span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

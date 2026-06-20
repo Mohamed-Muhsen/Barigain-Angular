@@ -1,0 +1,1148 @@
+<app-navbar></app-navbar>
+
+<br><br>
+<section class="faq-hero" role="banner" aria-label="FAQs banner">
+  <div class="container">
+    <h1>Frequently Asked Questions</h1>
+    <p class="muted">Last updated: {{ updatedOn }} — {{ siteName }}</p>
+  </div>
+</section>
+
+<section class="faq-wrap">
+  <div class="container">
+    <main class="content" role="main" aria-label="FAQs">
+      <article>
+
+        <!-- ORDERS -->
+        <section id="orders" class="block">
+          <h2>Orders</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q1')"
+              [attr.aria-expanded]="isOpen('q1')"
+              aria-controls="answer-q1">
+              <span>1) How do I place an order?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q1') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q1')" id="answer-q1">
+              <p>Browse protein powder and nutrition products, choose flavor/size, add to cart, then checkout. You’ll get a confirmation email once payment is authorized and the order is created in our system.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q2')"
+              [attr.aria-expanded]="isOpen('q2')"
+              aria-controls="answer-q2">
+              <span>2) Can I edit my order after placing it?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q2') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q2')" id="answer-q2">
+              <p>If your order hasn’t entered fulfillment, contact support immediately. We’ll try to update quantity, flavor, or address, but changes aren’t guaranteed once processing begins.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q3')"
+              [attr.aria-expanded]="isOpen('q3')"
+              aria-controls="answer-q3">
+              <span>3) Can I cancel my order?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q3') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q3')" id="answer-q3">
+              <p>Possible before the order is processed for shipping. Reach us at <a href="mailto:support@barigain.com">support&#64;barigain.com</a> with the order number.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q4')"
+              [attr.aria-expanded]="isOpen('q4')"
+              aria-controls="answer-q4">
+              <span>4) I didn’t get an order confirmation. What should I do?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q4') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q4')" id="answer-q4">
+              <p>Check spam/junk and promotions tabs. If missing, verify your email and contact support with your name, phone, and purchase time.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q5')"
+              [attr.aria-expanded]="isOpen('q5')"
+              aria-controls="answer-q5">
+              <span>5) Do you offer bulk or wholesale orders?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q5') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q5')" id="answer-q5">
+              <p>Yes. Share target SKUs, flavors, volumes, and preferred lead time. We’ll reply with bulk pricing, MOQs, and shipping terms.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q6')"
+              [attr.aria-expanded]="isOpen('q6')"
+              aria-controls="answer-q6">
+              <span>6) Can I split my order into multiple shipments?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q6') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q6')" id="answer-q6">
+              <p>Sometimes we split orders to speed up delivery if items ship from different locations. You’ll receive separate tracking numbers.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q7')"
+              [attr.aria-expanded]="isOpen('q7')"
+              aria-controls="answer-q7">
+              <span>7) Do you support pre-orders or backorders?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q7') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q7')" id="answer-q7">
+              <p>For high-demand products, we may open pre-orders. Estimated dispatch dates will be shown on the product page and at checkout.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SHIPPING -->
+        <section id="shipping" class="block">
+          <h2>Shipping &amp; Delivery</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q8')"
+              [attr.aria-expanded]="isOpen('q8')"
+              aria-controls="answer-q8">
+              <span>8) What shipping options are available?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q8') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q8')" id="answer-q8">
+              <p>Standard, expedited (where available), and international shipping. Options vary by destination, weight, and carrier network.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q9')"
+              [attr.aria-expanded]="isOpen('q9')"
+              aria-controls="answer-q9">
+              <span>9) How long does delivery take within Egypt?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q9') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q9')" id="answer-q9">
+              <p>Most orders to Cairo/Giza/Alexandria deliver within the estimate shown at checkout. Upper Egypt and remote areas may take longer.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q10')"
+              [attr.aria-expanded]="isOpen('q10')"
+              aria-controls="answer-q10">
+              <span>10) Do you offer Cash on Delivery (COD) in Egypt?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q10') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q10')" id="answer-q10">
+              <p>Where available, COD is offered for eligible orders. Additional COD service fees may apply at checkout.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q11')"
+              [attr.aria-expanded]="isOpen('q11')"
+              aria-controls="answer-q11">
+              <span>11) How can I track my shipment?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q11') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q11')" id="answer-q11">
+              <p>We email tracking once your order ships. Allow 24–48 hours for the carrier to update the tracking page.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q12')"
+              [attr.aria-expanded]="isOpen('q12')"
+              aria-controls="answer-q12">
+              <span>12) My tracking shows delivered but I didn’t receive it—what now?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q12') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q12')" id="answer-q12">
+              <p>Check with neighbors/concierge and safe-drop spots first. Then contact support; we will start a carrier investigation.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q13')"
+              [attr.aria-expanded]="isOpen('q13')"
+              aria-controls="answer-q13">
+              <span>13) Do you ship internationally?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q13') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q13')" id="answer-q13">
+              <p>Yes. Delivery windows depend on customs and carrier performance. Duties/VAT may be collected by the carrier/authorities.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q14')"
+              [attr.aria-expanded]="isOpen('q14')"
+              aria-controls="answer-q14">
+              <span>14) Are there remote area surcharges?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q14') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q14')" id="answer-q14">
+              <p>Carriers may apply surcharges for certain regions. Any applicable fees will appear at checkout when possible.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q15')"
+              [attr.aria-expanded]="isOpen('q15')"
+              aria-controls="answer-q15">
+              <span>15) Can I schedule a delivery appointment?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q15') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q15')" id="answer-q15">
+              <p>Some carriers offer appointment services. After dispatch, you can contact the carrier using your tracking number to arrange it.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- RETURNS & REFUNDS -->
+        <section id="returns" class="block">
+          <h2>Returns, Exchanges &amp; Refunds</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q16')"
+              [attr.aria-expanded]="isOpen('q16')"
+              aria-controls="answer-q16">
+              <span>16) What is your return window?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q16') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q16')" id="answer-q16">
+              <p>Unopened items in original condition are typically returnable within 14 days of delivery. See <a routerLink="/shipping-returns">Shipping &amp; Returns</a> for details.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q17')"
+              [attr.aria-expanded]="isOpen('q17')"
+              aria-controls="answer-q17">
+              <span>17) Can I return opened protein powder?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q17') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q17')" id="answer-q17">
+              <p>For hygiene and safety, opened consumables aren’t returnable unless defective or incorrect.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q18')"
+              [attr.aria-expanded]="isOpen('q18')"
+              aria-controls="answer-q18">
+              <span>18) How do I start a return?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q18') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q18')" id="answer-q18">
+              <ol>
+                <li>Find your order number.</li>
+                <li>Email <a href="mailto:support@barigain.com">support&#64;barigain.com</a> with photos if damaged/incorrect.</li>
+                <li>We’ll reply with instructions and, where applicable, a return label.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q19')"
+              [attr.aria-expanded]="isOpen('q19')"
+              aria-controls="answer-q19">
+              <span>19) When will I receive my refund?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q19') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q19')" id="answer-q19">
+              <p>After inspection and approval, refunds typically take 5–10 business days to the original payment method.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q20')"
+              [attr.aria-expanded]="isOpen('q20')"
+              aria-controls="answer-q20">
+              <span>20) Are shipping fees refundable?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q20') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q20')" id="answer-q20">
+              <p>Generally no, unless the return is due to our error or as required by applicable law.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q21')"
+              [attr.aria-expanded]="isOpen('q21')"
+              aria-controls="answer-q21">
+              <span>21) Can I exchange for a different flavor?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q21') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q21')" id="answer-q21">
+              <p>Where inventory allows, yes—after we receive the returned product in acceptable condition.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q22')"
+              [attr.aria-expanded]="isOpen('q22')"
+              aria-controls="answer-q22">
+              <span>22) What if my item arrives damaged or I receive the wrong product?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q22') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q22')" id="answer-q22">
+              <p>Contact us within 48 hours with photos and your order number; we’ll arrange a replacement or refund where appropriate.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAYMENTS -->
+        <section id="payments" class="block">
+          <h2>Payments &amp; Billing</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q23')"
+              [attr.aria-expanded]="isOpen('q23')"
+              aria-controls="answer-q23">
+              <span>23) What payment methods do you accept?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q23') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q23')" id="answer-q23">
+              <p>Payment options shown at checkout vary by region (cards, COD in eligible areas, and other local methods).</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q24')"
+              [attr.aria-expanded]="isOpen('q24')"
+              aria-controls="answer-q24">
+              <span>24) Why was my card declined?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q24') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q24')" id="answer-q24">
+              <p>Common reasons: bank rules, address mismatch, insufficient funds, or fraud checks. Try another method or contact your bank.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q25')"
+              [attr.aria-expanded]="isOpen('q25')"
+              aria-controls="answer-q25">
+              <span>25) Charged but no confirmation?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q25') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q25')" id="answer-q25">
+              <p>Check spam/junk and your bank app. If no email within 30 minutes, contact support with the last 4 digits of the card and timestamp.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q26')"
+              [attr.aria-expanded]="isOpen('q26')"
+              aria-controls="answer-q26">
+              <span>26) Do you store my card details?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q26') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q26')" id="answer-q26">
+              <p>No. Our payment partners process card data. We may store tokens/IDs to reference transactions securely.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q27')"
+              [attr.aria-expanded]="isOpen('q27')"
+              aria-controls="answer-q27">
+              <span>27) Do you support installments or wallets?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q27') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q27')" id="answer-q27">
+              <p>Where partners support it, eligible wallets/installments appear at checkout. Availability varies by region and order value.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q28')"
+              [attr.aria-expanded]="isOpen('q28')"
+              aria-controls="answer-q28">
+              <span>28) Can I get a VAT invoice?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q28') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q28')" id="answer-q28">
+              <p>Yes. Ensure your billing details are accurate at checkout or email us post-purchase to receive a proper invoice.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRODUCTS & SAFETY -->
+        <section id="products" class="block">
+          <h2>Products, Nutrition &amp; Safety</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q29')"
+              [attr.aria-expanded]="isOpen('q29')"
+              aria-controls="answer-q29">
+              <span>29) Are your protein powders third-party tested?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q29') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q29')" id="answer-q29">
+              <p>We work with reputable suppliers and labs. Batch testing and certificates may vary by SKU; check product pages for COA notes.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q30')"
+              [attr.aria-expanded]="isOpen('q30')"
+              aria-controls="answer-q30">
+              <span>30) Do you offer whey isolate, concentrate, or blends?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q30') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q30')" id="answer-q30">
+              <p>Yes—check each product page for the protein type (whey isolate, whey concentrate, casein, or plant-based) and macro profile.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q31')"
+              [attr.aria-expanded]="isOpen('q31')"
+              aria-controls="answer-q31">
+              <span>31) Are your products halal?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q31') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q31')" id="answer-q31">
+              <p>Ingredients and processes are carefully reviewed with suppliers. Certification status varies by product—see the label and product page.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q32')"
+              [attr.aria-expanded]="isOpen('q32')"
+              aria-controls="answer-q32">
+              <span>32) Are your products gluten-free?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q32') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q32')" id="answer-q32">
+              <p>Many SKUs are gluten-free; always check allergen statements and manufacturing notes on the label and product page.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q33')"
+              [attr.aria-expanded]="isOpen('q33')"
+              aria-controls="answer-q33">
+              <span>33) Are they suitable for vegetarians or vegans?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q33') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q33')" id="answer-q33">
+              <p>We carry dairy-based proteins and plant-based options. Ingredient lists clearly indicate animal-derived components.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q34')"
+              [attr.aria-expanded]="isOpen('q34')"
+              aria-controls="answer-q34">
+              <span>34) Are your powders keto-friendly?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q34') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q34')" id="answer-q34">
+              <p>Several products have low net carbs per serving. Review the nutrition facts and choose based on your macros.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q35')"
+              [attr.aria-expanded]="isOpen('q35')"
+              aria-controls="answer-q35">
+              <span>35) Are your products safe for diabetics?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q35') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q35')" id="answer-q35">
+              <p>Consult your healthcare provider. Review sugar content and total carbohydrates per serving before use.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q36')"
+              [attr.aria-expanded]="isOpen('q36')"
+              aria-controls="answer-q36">
+              <span>36) Do products contain caffeine?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q36') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q36')" id="answer-q36">
+              <p>Most protein powders do not, but pre-workouts and some blends may contain caffeine. Always read the label.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q37')"
+              [attr.aria-expanded]="isOpen('q37')"
+              aria-controls="answer-q37">
+              <span>37) Could there be allergen traces?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q37') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q37')" id="answer-q37">
+              <p>Facilities may process milk, soy, nuts, or gluten. Check allergen warnings and cross-contamination notes per product.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q38')"
+              [attr.aria-expanded]="isOpen('q38')"
+              aria-controls="answer-q38">
+              <span>38) Do you publish COAs (Certificates of Analysis)?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q38') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q38')" id="answer-q38">
+              <p>Where available, we reference lab summaries or provide COA on request for certain lots.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q39')"
+              [attr.aria-expanded]="isOpen('q39')"
+              aria-controls="answer-q39">
+              <span>39) What is the scoop size and protein per serving?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q39') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q39')" id="answer-q39">
+              <p>Each product page includes serving size (grams), scoop weight, protein grams per serving, and amino acid profile if available.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q40')"
+              [attr.aria-expanded]="isOpen('q40')"
+              aria-controls="answer-q40">
+              <span>40) When should I take protein—pre or post workout?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q40') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q40')" id="answer-q40">
+              <p>Common timing is post-workout within ~60 minutes, but total daily protein intake is typically more important for results.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q41')"
+              [attr.aria-expanded]="isOpen('q41')"
+              aria-controls="answer-q41">
+              <span>41) Can I use protein powder while fasting?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q41') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q41')" id="answer-q41">
+              <p>Protein usually breaks a fast. For fasting protocols, consult a nutrition professional for timing and macros.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q42')"
+              [attr.aria-expanded]="isOpen('q42')"
+              aria-controls="answer-q42">
+              <span>42) What’s the shelf life?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q42') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q42')" id="answer-q42">
+              <p>See the best-before date on the pack. Store sealed in a cool, dry place; avoid heat and humidity for product quality.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q43')"
+              [attr.aria-expanded]="isOpen('q43')"
+              aria-controls="answer-q43">
+              <span>43) How should I mix and store?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q43') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q43')" id="answer-q43">
+              <p>Use clean, dry scoops; mix with cold water or milk. Rinse your shaker promptly and avoid leaving shakes in warm environments.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ACCOUNTS -->
+        <section id="accounts" class="block">
+          <h2>Accounts &amp; Preferences</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q44')"
+              [attr.aria-expanded]="isOpen('q44')"
+              aria-controls="answer-q44">
+              <span>44) Do I need an account to order?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q44') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q44')" id="answer-q44">
+              <p>Guest checkout may be available. An account speeds checkout, saves addresses, and shows order history.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q45')"
+              [attr.aria-expanded]="isOpen('q45')"
+              aria-controls="answer-q45">
+              <span>45) I forgot my password—what now?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q45') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q45')" id="answer-q45">
+              <p>Use “Forgot password” to reset via email. If you don’t receive an email, check spam or contact support.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q46')"
+              [attr.aria-expanded]="isOpen('q46')"
+              aria-controls="answer-q46">
+              <span>46) How do I delete my account?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q46') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q46')" id="answer-q46">
+              <p>Email <a href="mailto:support@barigain.com">support&#64;barigain.com</a>. Some records must be retained to meet legal obligations.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q47')"
+              [attr.aria-expanded]="isOpen('q47')"
+              aria-controls="answer-q47">
+              <span>47) Can I export my data?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q47') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q47')" id="answer-q47">
+              <p>Yes—request a data export from <a href="mailto:privacy@barigain.com">privacy&#64;barigain.com</a>. We’ll verify your identity first.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q48')"
+              [attr.aria-expanded]="isOpen('q48')"
+              aria-controls="answer-q48">
+              <span>48) How do I change email, phone, or address?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q48') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q48')" id="answer-q48">
+              <p>Update from account settings. For open orders, contact support quickly—changes aren’t guaranteed after processing.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q49')"
+              [attr.aria-expanded]="isOpen('q49')"
+              aria-controls="answer-q49">
+              <span>49) How do I subscribe/unsubscribe to marketing emails?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q49') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q49')" id="answer-q49">
+              <p>Use the unsubscribe link in any email or update preferences in your account. Transactional emails will still be sent.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROMOTIONS & LOYALTY -->
+        <section id="promos" class="block">
+          <h2>Promotions, Loyalty &amp; Referrals</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q50')"
+              [attr.aria-expanded]="isOpen('q50')"
+              aria-controls="answer-q50">
+              <span>50) Can I combine discount codes?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q50') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q50')" id="answer-q50">
+              <p>Unless explicitly stated, promotions and coupon codes cannot be combined or applied to past orders.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q51')"
+              [attr.aria-expanded]="isOpen('q51')"
+              aria-controls="answer-q51">
+              <span>51) My code isn’t working—why?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q51') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q51')" id="answer-q51">
+              <p>Check validity dates, product/category exclusions, minimum order values, and single-use limits.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q52')"
+              [attr.aria-expanded]="isOpen('q52')"
+              aria-controls="answer-q52">
+              <span>52) Do you have a loyalty program?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q52') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q52')" id="answer-q52">
+              <p>We run periodic rewards and bundles—subscribe to the newsletter and follow socials for updates.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q53')"
+              [attr.aria-expanded]="isOpen('q53')"
+              aria-controls="answer-q53">
+              <span>53) Do you offer a referral program?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q53') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q53')" id="answer-q53">
+              <p>When active, referral rules (credits, caps, and expiry) will appear on the referral page or at checkout.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q54')"
+              [attr.aria-expanded]="isOpen('q54')"
+              aria-controls="answer-q54">
+              <span>54) Influencer or affiliate partnerships?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q54') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q54')" id="answer-q54">
+              <p>Yes—pitch your channel metrics and audience to <a href="mailto:support@barigain.com">support&#64;barigain.com</a>.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PRIVACY & COOKIES -->
+        <section id="privacy" class="block">
+          <h2>Privacy &amp; Cookies</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q55')"
+              [attr.aria-expanded]="isOpen('q55')"
+              aria-controls="answer-q55">
+              <span>55) How do you use my data?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q55') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q55')" id="answer-q55">
+              <p>We process personal data to operate the store, fulfill orders, prevent fraud, and improve performance. See our <a routerLink="/privacy-policy">Privacy Policy</a>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q56')"
+              [attr.aria-expanded]="isOpen('q56')"
+              aria-controls="answer-q56">
+              <span>56) Can I access or delete my data?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q56') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q56')" id="answer-q56">
+              <p>Yes—email <a href="mailto:privacy@barigain.com">privacy&#64;barigain.com</a> from your registered email; we’ll verify your identity.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q57')"
+              [attr.aria-expanded]="isOpen('q57')"
+              aria-controls="answer-q57">
+              <span>57) Do you use cookies?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q57') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q57')" id="answer-q57">
+              <p>Yes—essential, performance, and marketing cookies. Manage preferences in your browser; see our <a routerLink="/cookies">Cookies Policy</a>.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q58')"
+              [attr.aria-expanded]="isOpen('q58')"
+              aria-controls="answer-q58">
+              <span>58) Do you sell personal data?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q58') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q58')" id="answer-q58">
+              <p>No. We share data only with service providers as needed to operate the Services or as required by law.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q59')"
+              [attr.aria-expanded]="isOpen('q59')"
+              aria-controls="answer-q59">
+              <span>59) Do you honor Global Privacy Control (GPC)?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q59') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q59')" id="answer-q59">
+              <p>Where legally required and technically feasible, we respect GPC signals for applicable jurisdictions.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TECHNICAL -->
+        <section id="technical" class="block">
+          <h2>Technical &amp; Support</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q60')"
+              [attr.aria-expanded]="isOpen('q60')"
+              aria-controls="answer-q60">
+              <span>60) Site isn’t loading. What can I try?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q60') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q60')" id="answer-q60">
+              <p>Refresh, clear cache, disable extensions/VPN, or try another browser or device. If it persists, send a screenshot and URL to support.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q61')"
+              [attr.aria-expanded]="isOpen('q61')"
+              aria-controls="answer-q61">
+              <span>61) Payment page keeps failing—what now?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q61') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q61')" id="answer-q61">
+              <p>Try another method, ensure billing address matches bank records, or call your bank to authorize the transaction.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q62')"
+              [attr.aria-expanded]="isOpen('q62')"
+              aria-controls="answer-q62">
+              <span>62) I’m not receiving emails—help?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q62') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q62')" id="answer-q62">
+              <p>Check spam/junk, add our domain to safe senders, and confirm your email in account settings.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q63')"
+              [attr.aria-expanded]="isOpen('q63')"
+              aria-controls="answer-q63">
+              <span>63) I need to contact the courier—how?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q63') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q63')" id="answer-q63">
+              <p>Use your tracking number on the carrier’s site/app to request re-delivery, pickup, or delivery notes.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q64')"
+              [attr.aria-expanded]="isOpen('q64')"
+              aria-controls="answer-q64">
+              <span>64) Can I change my delivery address after dispatch?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q64') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q64')" id="answer-q64">
+              <p>Some carriers allow limited changes. Contact the carrier with your tracking number; policies differ by network.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- MISC / NUTRITION TIPS -->
+        <section id="misc" class="block">
+          <h2>More Product &amp; Nutrition Questions</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q65')"
+              [attr.aria-expanded]="isOpen('q65')"
+              aria-controls="answer-q65">
+              <span>65) What’s the difference between whey isolate and concentrate?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q65') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q65')" id="answer-q65">
+              <p>Isolate is typically higher in protein percentage and lower in carbs/fats; concentrate may have a creamier texture and different price point.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q66')"
+              [attr.aria-expanded]="isOpen('q66')"
+              aria-controls="answer-q66">
+              <span>66) Do you have lactose-reduced options?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q66') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q66')" id="answer-q66">
+              <p>Isolate and plant-based proteins are often preferred by lactose-sensitive users. Always check labels and consult a professional if needed.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q67')"
+              [attr.aria-expanded]="isOpen('q67')"
+              aria-controls="answer-q67">
+              <span>67) Are your flavors naturally or artificially sweetened?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q67') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q67')" id="answer-q67">
+              <p>We use different sweetening systems per SKU (e.g., sucralose, stevia). Each product page lists sweeteners and flavor systems.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q68')"
+              [attr.aria-expanded]="isOpen('q68')"
+              aria-controls="answer-q68">
+              <span>68) Is there any WADA-banned substance risk?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q68') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q68')" id="answer-q68">
+              <p>We work with reputable suppliers and quality programs, but athletes should always review labels and consult team physicians.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q69')"
+              [attr.aria-expanded]="isOpen('q69')"
+              aria-controls="answer-q69">
+              <span>69) Are your products suitable for women/older adults?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q69') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q69')" id="answer-q69">
+              <p>Protein requirements vary by body weight and activity level. Many women and older adults benefit from adequate protein with resistance training—consult a professional.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('q70')"
+              [attr.aria-expanded]="isOpen('q70')"
+              aria-controls="answer-q70">
+              <span>70) Best mix—water or milk?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('q70') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('q70')" id="answer-q70">
+              <p>Water is lighter and faster; milk adds creaminess and extra protein/calories. Choose based on your macro goals and taste.</p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+</section>
+
+<!-- JSON-LD العام (Organization/WebSite/Breadcrumb/WebPage) -->
+<script type="application/ld+json" [textContent]="structuredData"></script>
+
+<!-- JSON-LD: FAQPage (يبقى كما هو) -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How do I place an order?","acceptedAnswer":{"@type":"Answer","text":"Browse products, add to cart, and complete checkout. A confirmation email is sent after payment approval."}},
+    {"@type":"Question","name":"Can I cancel my order?","acceptedAnswer":{"@type":"Answer","text":"Possible before processing for shipping; contact support with your order number."}},
+    {"@type":"Question","name":"Do you offer Cash on Delivery in Egypt?","acceptedAnswer":{"@type":"Answer","text":"Where available, COD appears at checkout for eligible orders; service fees may apply."}},
+    {"@type":"Question","name":"How long does delivery take within Egypt?","acceptedAnswer":{"@type":"Answer","text":"Cairo/Giza/Alexandria typically within the displayed estimate; Upper Egypt and remote areas may take longer."}},
+    {"@type":"Question","name":"How do I start a return?","acceptedAnswer":{"@type":"Answer","text":"Email support with the order number and photos if relevant. We’ll reply with instructions and a return label when applicable."}},
+    {"@type":"Question","name":"When will I receive my refund?","acceptedAnswer":{"@type":"Answer","text":"Typically 5–10 business days after inspection and approval to the original payment method."}},
+    {"@type":"Question","name":"Are your protein powders third-party tested?","acceptedAnswer":{"@type":"Answer","text":"We work with reputable suppliers/labs; batch testing varies by SKU. Check product pages for COA or request where available."}},
+    {"@type":"Question","name":"Are products halal/gluten-free/vegan?","acceptedAnswer":{"@type":"Answer","text":"Varies by SKU—check labels, allergen statements, and product pages for certification or dietary suitability."}},
+    {"@type":"Question","name":"Do you store my card details?","acceptedAnswer":{"@type":"Answer","text":"No, payments are processed by partners. We may store tokens to reference transactions."}},
+    {"@type":"Question","name":"How can I access or delete my data?","acceptedAnswer":{"@type":"Answer","text":"Email privacy@barigain.com from your registered email. Identity verification may be required."}}
+  ]
+}
+</script>
+
+<app-footer></app-footer>

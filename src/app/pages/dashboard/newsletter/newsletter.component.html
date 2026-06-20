@@ -1,0 +1,232 @@
+<div class="dashboard-shell">
+  <aside class="sidebar" [ngClass]="{ closed: isSidebarClosed }">
+    <div class="logo-section">
+      <img
+        src="assets/images/newlogo.png"
+        class="logo"
+        alt="Barigain Logo"
+        loading="lazy"
+      />
+
+      <div>
+        <h4 id="logo-text">Barigain</h4>
+      </div>
+    </div>
+
+  <nav class="sidebar-menu" aria-label="Dashboard navigation">
+      <ul>
+        <li>
+          <a [routerLink]="['/dashboard/products']" routerLinkActive="active-link">
+            <i class="fas fa-boxes" aria-hidden="true"></i>
+            Products
+          </a>
+        </li>
+
+                <li>
+          <a [routerLink]="['/dashboard/orders']" routerLinkActive="active-link">
+            <i class="fas fa-truck" aria-hidden="true"></i>
+            Orders
+          </a>
+        </li>
+
+        
+        <li>
+          <a [routerLink]="['/dashboard/offers']" routerLinkActive="active-link">
+            <i class="fas fa-tags" aria-hidden="true"></i>
+            Offers
+          </a>
+        </li>
+
+  <li>
+          <a [routerLink]="['/dashboard/promo-codes']" routerLinkActive="active-link">
+            <i class="fas fa-percent" aria-hidden="true"></i>
+            Promo Codes
+          </a>
+        </li>
+
+
+        <li>
+          <a [routerLink]="['/dashboard/contact-us']" routerLinkActive="active-link">
+            <i class="fas fa-headset" aria-hidden="true"></i>
+            Contact Us
+          </a>
+        </li>
+
+
+        <li>
+          <a [routerLink]="['/dashboard/career']" routerLinkActive="active-link">
+            <i class="fas fa-briefcase" aria-hidden="true"></i>
+            Career
+          </a>
+        </li>
+
+        <li>
+          <a [routerLink]="['/dashboard/newsletter']" routerLinkActive="active-link">
+            <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+            Newsletter
+          </a>
+        </li>
+
+
+      
+
+        <li>
+          <button type="button" class="logout-link" (click)="logout()">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+            Logout
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div
+    class="sidebar-backdrop"
+    [class.show]="!isSidebarClosed"
+    (click)="closeSidebarOnMobile()"
+  ></div>
+
+  <section class="main-content" [ngClass]="{ expanded: isSidebarClosed }">
+    <header [ngClass]="{ expanded: isSidebarClosed }">
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleSidebar()"
+        aria-label="Toggle sidebar"
+      >
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <span>{{ isSidebarClosed ? 'Show Menu' : 'Hide Menu' }}</span>
+      </button>
+
+      <div class="header-logo">
+        <i class="fas fa-user-circle" aria-hidden="true"></i>
+
+        <div>
+          <h3>Dr. Karim</h3>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero">
+        <div>
+          <span class="section-eyebrow">
+            <span class="badge-dot"></span>
+            Newsletter
+          </span>
+
+          <h1>
+            Newsletter <span>Emails</span>
+          </h1>
+
+          <p>
+            View, copy and manage all newsletter subscribers from one place.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="refresh-btn"
+          (click)="refreshEmails()"
+          [disabled]="isLoading"
+        >
+          <i class="fas fa-rotate-right" aria-hidden="true"></i>
+          Refresh
+        </button>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="dashboard-header">
+          <div class="stats">
+            <article>
+              <strong>{{ totalEmails }}</strong>
+              <span>Total Emails</span>
+            </article>
+
+            <article>
+              <strong>{{ filteredEmails.length }}</strong>
+              <span>Shown Results</span>
+            </article>
+          </div>
+
+          <div class="search-container">
+            <i class="fas fa-search" aria-hidden="true"></i>
+
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Search email..."
+              [(ngModel)]="searchTerm"
+              (input)="applyFilter()"
+              aria-label="Search email"
+            />
+          </div>
+        </div>
+
+        <div class="table-state" *ngIf="isLoading">
+          <span class="loader"></span>
+          <p>Loading emails...</p>
+        </div>
+
+        <div class="empty-state" *ngIf="!isLoading && filteredEmails.length === 0">
+          <div class="empty-icon">
+            <i class="fas fa-envelope-open" aria-hidden="true"></i>
+          </div>
+
+          <h3>No emails found</h3>
+          <p>Try another search keyword or refresh the list.</p>
+        </div>
+
+        <div class="table-wrap" *ngIf="!isLoading && filteredEmails.length > 0">
+          <table class="newsletter-table" aria-label="Newsletter Emails Table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ID</th>
+                <th>Email</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr
+                *ngFor="let email of filteredEmails; let i = index; trackBy: trackByEmailId"
+                tabindex="0"
+                [attr.aria-label]="'Email entry with ID ' + email.id + ' and email ' + email.email"
+              >
+                <td>{{ i + 1 }}</td>
+
+                <td>{{ email.id }}</td>
+
+                <td class="email-column">
+                  <span>{{ email.email }}</span>
+
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    (click)="copyToClipboard(email.email)"
+                    [attr.aria-label]="'Copy email ' + email.email"
+                  >
+                    <i class="fas fa-copy" aria-hidden="true"></i>
+                  </button>
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="delete-btn"
+                    (click)="deleteEmail(email.id)"
+                    [attr.aria-label]="'Delete email with ID ' + email.id"
+                  >
+                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </section>
+</div>

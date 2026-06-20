@@ -1,0 +1,28 @@
+<div class="dialog-container">
+  <div class="dialog-icon">
+    <div class="icon-circle" [ngStyle]="{ 'border-color': iconColor }">
+      <svg [attr.fill]="iconColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <ng-container [ngSwitch]="iconSvg">
+          <g *ngSwitchCase="'warning'">
+            <path fill-rule="evenodd"
+              d="M12 2.25c5.385 0 9.75 4.365 9.75 9.75s-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12 6.615 2.25 12 2.25Zm0 5.25a.75.75 0 0 0-.75.75v4.5a.75.75 0 0 0 1.5 0v-4.5A.75.75 0 0 0 12 7.5Zm0 8.25a1.05 1.05 0 1 0 0-2.1 1.05 1.05 0 0 0 0 2.1Z" />
+          </g>
+        </ng-container>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="dialog-title">{{ data.title }}</h2>
+  <div class="dialog-message">
+    <p>{{ data.message }}</p>
+  </div>
+
+  <div class="dialog-actions">
+    <button mat-button class="cancel-btn" (click)="onCancel()">
+      {{ data.cancelText || 'Cancel' }}
+    </button>
+    <button mat-flat-button class="delete-btn" (click)="onConfirm()">
+      {{ data.confirmText || 'Delete' }}
+    </button>
+  </div>
+</div>

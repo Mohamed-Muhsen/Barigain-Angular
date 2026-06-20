@@ -1,0 +1,283 @@
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <a routerLink="/home" class="logo" aria-label="Barigain home">
+    <span class="logo-img-wrap">
+      <img src="assets/images/newlogo.png" alt="Barigain logo" />
+    </span>
+
+    <span class="logo-text">
+      <strong>Barigain</strong>
+      <small>Protein powder</small>
+    </span>
+  </a>
+
+  <ul class="nav-links" aria-label="Main links">
+    <li>
+      <a
+        routerLink="/home"
+        routerLinkActive="active-link"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/product" routerLinkActive="active-link">
+        Products
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/offers" routerLinkActive="active-link">
+        Offers
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/contact" routerLinkActive="active-link">
+        Contact Us
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/career" routerLinkActive="active-link">
+        Career
+      </a>
+    </li>
+  </ul>
+
+  <div class="nav-actions">
+    <a routerLink="/cart" class="cart-icon" aria-label="Cart">
+      <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+
+      <span
+        class="cart-item-count"
+        *ngIf="(itemCount$ | async) as c"
+        [hidden]="!(c > 0)"
+      >
+        {{ c }}
+      </span>
+    </a>
+
+    <div class="auth-button" [class.logged-in]="(isLoggedIn$ | async) || false">
+      <ng-container *ngIf="(userName$ | async) as userName; else guest">
+        <div
+          #userMenu
+          class="user-menu"
+          (click)="toggleDropdown()"
+          (keydown.enter)="toggleDropdown()"
+          (keydown.space)="toggleDropdown()"
+          tabindex="0"
+          role="button"
+          aria-haspopup="menu"
+          [attr.aria-expanded]="dropdownOpen"
+        >
+          <span class="user-icon">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+          </span>
+
+          <span class="user-name">{{ userName }}</span>
+
+          <span class="arrow" [class.open]="dropdownOpen">▼</span>
+
+          <div class="dropdown" *ngIf="dropdownOpen" role="menu">
+            <div class="dropdown-username">
+              <span>👋</span>
+              <strong>{{ userName }}</strong>
+            </div>
+
+            <button type="button" (click)="openHistoryModal()" role="menuitem">
+              History Message
+            </button>
+
+            <button type="button" (click)="logout()" role="menuitem">
+              Logout
+            </button>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #guest>
+        <a routerLink="/auth" class="auth-link-button">
+          Sign in
+        </a>
+      </ng-template>
+    </div>
+
+<button
+  class="menu-toggle"
+  type="button"
+  (click)="toggleSidebar()"
+  aria-controls="mobile-sidebar"
+  [attr.aria-expanded]="sidebarOpen"
+  aria-label="Open mobile menu"
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M4 6H20M4 12H20M4 18H20"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+</button>
+  </div>
+</nav>
+
+<div
+  class="sidebar-backdrop"
+  [class.active]="sidebarOpen"
+  (click)="closeSidebar()"
+>
+  <aside
+    id="mobile-sidebar"
+    class="sidebar"
+    [class.open]="sidebarOpen"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile menu"
+  >
+    <div class="sidebar-top">
+      <a routerLink="/home" class="sidebar-brand" (click)="closeSidebar()">
+        <img src="assets/images/logo.png" alt="Barigain logo" />
+        <div>
+          <strong>Barigain</strong>
+          <span>Protein powder</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="sidebar-close"
+        (click)="closeSidebar()"
+        aria-label="Close mobile menu"
+      >
+        ×
+      </button>
+    </div>
+
+    <div class="sidebar-header">
+      <ng-container *ngIf="(isLoggedIn$ | async); else signBlock">
+        <div class="avatar">
+          <i class="fa-solid fa-user" aria-hidden="true"></i>
+        </div>
+
+        <div class="meta">
+          <div class="hi">Welcome back</div>
+          <div class="nm">{{ (userName$ | async) || 'User' }}</div>
+        </div>
+      </ng-container>
+
+      <ng-template #signBlock>
+        <a routerLink="/auth" class="sign-cta" (click)="closeSidebar()">
+          Sign in to your account
+        </a>
+      </ng-template>
+    </div>
+
+    <ul class="side-list">
+      <li>
+        <a routerLink="/home" routerLinkActive="side-active" (click)="closeSidebar()">
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/product" routerLinkActive="side-active" (click)="closeSidebar()">
+          Products
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/offers" routerLinkActive="side-active" (click)="closeSidebar()">
+          Offers
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/contact" routerLinkActive="side-active" (click)="closeSidebar()">
+          Contact Us
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/career" routerLinkActive="side-active" (click)="closeSidebar()">
+          Career
+        </a>
+      </li>
+
+      <li *ngIf="(isLoggedIn$ | async)">
+        <button type="button" (click)="openHistoryModal()">
+          History Message
+        </button>
+      </li>
+
+      <li *ngIf="(isLoggedIn$ | async)">
+        <button type="button" class="logout-side" (click)="logout()">
+          Logout
+        </button>
+      </li>
+    </ul>
+  </aside>
+</div>
+
+<div class="modal-backdrop" *ngIf="showHistoryModal" (click)="closeModal()">
+  <div
+    class="modal-box"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="history-title"
+  >
+    <button
+      class="close-btn"
+      type="button"
+      (click)="closeModal()"
+      aria-label="Close"
+    >
+      ×
+    </button>
+
+    <div class="modal-head">
+      <span class="modal-icon">🕓</span>
+
+      <div>
+        <h2 id="history-title" class="modal-title">
+          Your Sent Messages
+        </h2>
+
+        <p>Here are the messages you sent through contact form.</p>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="messages.length === 0">
+      <strong>No messages found.</strong>
+      <span>You have not submitted any messages yet.</span>
+    </div>
+
+    <ul class="message-list" *ngIf="messages.length > 0">
+      <li *ngFor="let msg of messages; trackBy: trackByMsg">
+        <div class="message-content">
+          <strong>{{ msg.firstName }} {{ msg.lastName }}</strong>
+
+          <p>{{ msg.message }}</p>
+
+          <small>
+            {{ msg.email }} | {{ msg.phone }} | {{ msg.type }}
+          </small>
+        </div>
+
+        <button type="button" (click)="deleteMessage(msg.id)">
+          Delete
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>

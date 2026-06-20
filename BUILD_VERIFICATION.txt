@@ -1,0 +1,15 @@
+Barigain Angular + Supabase Production-Hardening Update
+
+Verified command:
+  npm run build
+
+Result:
+  Build succeeded.
+
+Notes:
+- Removed old .NET API references from src.
+- Admin access is no longer decided by environment.adminEmails in Angular.
+- Admin role is loaded from Supabase public.profiles and protected by Supabase RLS/functions.
+- Orders and promo validation now use Supabase RPC functions instead of direct inserts.
+- Career CV upload validates PDF type/extension and size in Angular and is protected again in Supabase SQL patch.
+- Run supabase/13_production_hardening.sql after the main schema.

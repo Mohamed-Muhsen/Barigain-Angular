@@ -1,0 +1,460 @@
+<app-navbar></app-navbar>
+
+<main class="home-page">
+  <section class="hero-section" id="home" aria-labelledby="hero-heading">
+    <div class="hero-bg hero-bg-one"></div>
+    <div class="hero-bg hero-bg-two"></div>
+    <div class="hero-bg hero-bg-three"></div>
+
+    <div class="app-container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Premium Healthy Protein powder
+        </div>
+
+        <h1 id="hero-heading" class="company-name">
+          <span class="typewriter-text" aria-live="polite">
+            <span #part1 class="part1"></span><span #part2 class="part2"></span>
+          </span>
+        </h1>
+
+        <p class="tagline-one">
+          The Ultimate Protein to Fuel Your Day and Reach Your Peak Performance!
+        </p>
+
+        <p class="sub-tagline fade-in">
+          Fuel your day with a smart, clean and delicious
+          <strong class="pro">Protein</strong> snack made for active lifestyles.
+        </p>
+
+        <div class="hero-tags" aria-label="Product highlights">
+          <span>Sugar Free</span>
+          <span>Gluten Free</span>
+          <span>Protein Rich</span>
+          <span>Daily Energy</span>
+        </div>
+
+        <div class="actions">
+          <a routerLink="/home" fragment="contact" class="btn btn-primary">
+            Contact Us
+          </a>
+
+          <a routerLink="/home" fragment="products" class="btn btn-secondary">
+            Explore Products
+          </a>
+        </div>
+
+        <div class="hero-stats" aria-label="Barigain benefits">
+          <div class="hero-stat">
+            <strong>0%</strong>
+            <span>Added Sugar</span>
+          </div>
+
+          <div class="hero-stat">
+            <strong>100%</strong>
+            <span>Smart Snack</span>
+          </div>
+
+          <div class="hero-stat">
+            <strong>Anytime</strong>
+            <span>Energy Boost</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual animated-image" aria-label="Barigain brand visual">
+        <div class="hero-product-stage">
+          <div class="stage-grid"></div>
+          <span class="orbit orbit-one"></span>
+          <span class="orbit orbit-two"></span>
+
+          <div class="brand-logo-wrap">
+            <img
+              [src]="logoPath"
+              width="230"
+              height="230"
+              alt="Barigain Logo"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+
+          <div class="bar-mockup bar-mockup-one">
+            <span class="bar-brand">Barigain</span>
+            <strong>Protein Bar</strong>
+            <small>Clean fuel</small>
+          </div>
+
+          <div class="bar-mockup bar-mockup-two">
+            <span class="bar-brand">Bari</span>
+            <strong>Chocolate</strong>
+            <small>Rich taste</small>
+          </div>
+
+          <div class="floating-card floating-card-one">
+            <span class="mini-icon green"></span>
+            <strong>Clean Fuel</strong>
+            <small>Healthy ingredients</small>
+          </div>
+
+          <div class="floating-card floating-card-two">
+            <span class="mini-icon blue"></span>
+            <strong>High Protein</strong>
+            <small>Anytime snack</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section" id="about" aria-labelledby="about-heading">
+    <div class="app-container about-container">
+      <div class="about-text animate-on-scroll slide-from-left">
+        <span class="section-eyebrow">
+          <span class="badge-dot"></span>
+          About Our Brand
+        </span>
+
+        <h2 id="about-heading" class="section-title">
+          About <span>Barigain</span>
+        </h2>
+
+        <p class="section-desc">
+          A modern wellness brand creating delicious, practical and healthy
+          Protein powder for everyday performance.
+        </p>
+
+        <ul class="about-list">
+          <li>
+            Barigain is a leading innovator in the health and wellness sector,
+            revolutionizing the way people fuel their bodies with nutritious and
+            delicious snacks.
+          </li>
+
+          <li>
+            We provide top-quality, sugar-free and gluten-free Protein powder
+            designed to support your health goals.
+          </li>
+
+          <li>
+            Our mission is to create healthy snacks that are not only great for
+            your body but also taste amazing.
+          </li>
+
+          <li>
+            We offer a variety of mouth-watering flavors that fit every moment,
+            from gym sessions to busy work days.
+          </li>
+        </ul>
+      </div>
+
+      <div
+        class="about-showcase animate-on-scroll slide-from-right"
+        aria-label="Barigain product benefits"
+      >
+        <div class="showcase-card">
+          <div class="showcase-topline">
+            <span>Nutrition Concept</span>
+            <strong>2026</strong>
+          </div>
+
+          <div class="showcase-main">
+            <div class="protein-ring" aria-hidden="true">
+              <span>Protein</span>
+            </div>
+
+            <div class="showcase-copy">
+              <h3>Clean snack. Powerful day.</h3>
+
+              <p>
+                Designed to give your customers a premium snack experience with
+                a balanced look, clear benefits and strong brand identity.
+              </p>
+            </div>
+          </div>
+
+          <div class="nutrition-grid">
+            <article>
+              <span>01</span>
+              <strong>Sugar Free</strong>
+              <p>Clean daily choice.</p>
+            </article>
+
+            <article>
+              <span>02</span>
+              <strong>Gluten Free</strong>
+              <p>Simple smart snack.</p>
+            </article>
+
+            <article>
+              <span>03</span>
+              <strong>Rich Taste</strong>
+              <p>No compromise.</p>
+            </article>
+          </div>
+
+          <div class="showcase-footer">
+            <div>
+              <span class="pulse-dot"></span>
+              Ready for everyday performance
+            </div>
+
+            <a routerLink="/home" fragment="products">View collection</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section" aria-labelledby="features-heading">
+    <div class="app-container">
+      <div class="features-head animate-on-scroll slide-from-left">
+        <span class="section-eyebrow">
+          <span class="badge-dot"></span>
+          Why Barigain?
+        </span>
+
+        <h2 id="features-heading" class="section-title">
+          Built for a <span>healthier lifestyle</span>
+        </h2>
+
+        <p class="section-desc">
+          A clear value proposition, premium cards and strong product-focused
+          presentation that makes the home page feel more modern.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card animate-on-scroll slide-up">
+          <div class="feature-icon">01</div>
+          <h3>Balanced Energy</h3>
+          <p>
+            A practical snack designed to support your day without compromising
+            taste.
+          </p>
+        </article>
+
+        <article class="feature-card animate-on-scroll slide-up feature-card-active">
+          <div class="feature-icon">02</div>
+          <h3>Clean Choice</h3>
+          <p>
+            Sugar-free and gluten-free options that fit different wellness goals.
+          </p>
+        </article>
+
+        <article class="feature-card animate-on-scroll slide-up">
+          <div class="feature-icon">03</div>
+          <h3>Great Flavor</h3>
+          <p>
+            Delicious flavors made for the gym, work, home and active routines.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="products"
+    class="products-section"
+    role="region"
+    aria-label="Products carousel"
+    aria-roledescription="carousel"
+  >
+    <div class="app-container">
+<div class="products-header">
+  <div class="products-heading">
+    <span class="section-eyebrow">
+      <span class="badge-dot"></span>
+      Our Collection
+    </span>
+
+    <h2 class="section-title">
+      Our <span>Products</span>
+    </h2>
+
+    <!-- يظهر في الموبايل فقط تحت العنوان مباشرة -->
+    <a routerLink="/product" class="btn btn-secondary products-link products-link-mobile">
+      Show all products
+    </a>
+
+    <p class="section-desc products-desc">
+      Discover Barigain flavors in a cleaner, smoother and more premium
+      product slider.
+    </p>
+  </div>
+
+  <div class="products-actions">
+    <div class="slider-controls" *ngIf="products.length">
+      <button
+        type="button"
+        class="slider-btn slider-btn-prev"
+        (click)="prev()"
+        [disabled]="!pages.length || currentPage === 0"
+        aria-controls="products-track"
+        aria-label="Previous products"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M15.5 5 8.5 12l7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="slider-btn slider-btn-next"
+        (click)="next()"
+        [disabled]="!pages.length || currentPage >= pages.length - 1"
+        aria-controls="products-track"
+        aria-label="Next products"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="m8.5 5 7 7-7 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <!-- يظهر في الديسكتوب فقط -->
+    <a routerLink="/product" class="btn btn-secondary products-link products-link-desktop">
+      Show all products
+    </a>
+  </div>
+</div>
+
+      <div class="products-carousel">
+        <div
+          #track
+          id="products-track"
+          class="products-track no-scrollbar"
+          role="list"
+          tabindex="0"
+          (keydown)="onCarouselKeydown($event)"
+          (scroll)="onScroll()"
+          aria-live="polite"
+          aria-label="Product items"
+        >
+          <ng-container *ngIf="products.length; else emptyProducts">
+            <article
+              *ngFor="let product of products; trackBy: trackById"
+              class="product-slide"
+              role="listitem"
+              [attr.aria-label]="product.name"
+            >
+              <div class="product-card">
+                <div class="product-image">
+                  <img
+                    [src]="product.image"
+                    [alt]="product.name"
+                    width="420"
+                    height="260"
+                    loading="lazy"
+                    decoding="async"
+                  />
+
+                  <span
+                    class="status-badge"
+                    [ngClass]="{
+                      'bg-available': (product.status || 'Available') === 'Available',
+                      'bg-soon': product.status === 'Soon',
+                      'bg-out': product.status === 'OutOfStock'
+                    }"
+                  >
+                    {{ product.status || "Available" }}
+                  </span>
+                </div>
+
+                <div class="product-body">
+                  <span class="product-kicker">Barigain Product</span>
+
+                  <h3 class="product-title" [title]="product.name">
+                    {{ product.name }}
+                  </h3>
+
+                  <div class="product-meta">
+                    <p>
+                      <span>Price</span>
+                      <strong>{{ product.price }} EGP</strong>
+                    </p>
+
+                    <p>
+                      <span>Size</span>
+                      <strong>{{ product.productSize }}</strong>
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="product-btn"
+                    (click)="goToProductDetails(product)"
+                    [attr.aria-label]="'View ' + product.name"
+                  >
+                    View Product
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M5 12h14m-6-6 6 6-6 6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </ng-container>
+
+          <ng-template #emptyProducts>
+            <div class="empty-products">
+              <h3>No products available now</h3>
+              <p>Products will appear here once they are added.</p>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="carousel-bottom" *ngIf="pages.length > 1">
+          <div class="carousel-progress" aria-hidden="true">
+            <span [style.width.%]="progressWidth"></span>
+          </div>
+
+          <div class="carousel-dots" aria-live="polite" aria-atomic="true">
+            <button
+              *ngFor="let _ of pages; let i = index"
+              type="button"
+              (click)="scrollTo(i)"
+              class="dot"
+              [ngClass]="i === currentPage ? 'dot-active' : 'dot-idle'"
+              [attr.aria-label]="'Go to slide ' + (i + 1)"
+              [attr.aria-current]="i === currentPage ? 'true' : null"
+            ></button>
+          </div>
+        </div>
+
+        <span class="sr-only" aria-live="polite">
+          Slide {{ currentPage + 1 }} of {{ pages.length }}
+        </span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-news></app-news>
+<app-footer></app-footer>
+
+<script type="application/ld+json" [textContent]="structuredData"></script>

@@ -1,0 +1,240 @@
+<app-navbar></app-navbar>
+
+<section class="ck-hero" role="banner" aria-label="Cookies Policy banner">
+  <div class="container">
+    <br><br>
+    <h1>Cookies Policy</h1>
+    <p class="muted">Last updated: {{ updatedOn }} — {{ siteName }}</p>
+  </div>
+</section>
+
+<section class="ck-wrap">
+  <div class="container">
+    <main class="content" role="main" aria-label="Cookies Policy">
+      <article>
+
+        <!-- 1 -->
+        <section id="intro" class="block">
+          <h2>1) Introduction</h2>
+          <p>This Cookies Policy explains how <strong>{{ siteName }}</strong> uses cookies and similar technologies on our website and related services. It should be read together with our <a routerLink="/privacy-policy">Privacy Policy</a> and <a routerLink="/terms-of-service">Terms of Service</a>.</p>
+        </section>
+
+        <!-- 2 -->
+        <section id="what" class="block">
+          <h2>2) What Are Cookies?</h2>
+          <p>Cookies are small text files placed on your device by websites you visit. They help websites function, remember your preferences, and understand how you interact with content.</p>
+          <ul>
+            <li><strong>First-party cookies:</strong> Set by {{ siteName }}.</li>
+            <li><strong>Third-party cookies:</strong> Set by partners (e.g., analytics, ads, payment/anti-fraud).</li>
+            <li><strong>Session vs. persistent:</strong> Session cookies expire when you close your browser; persistent cookies remain until they expire or you delete them.</li>
+          </ul>
+        </section>
+
+        <!-- 3 -->
+        <section id="why" class="block">
+          <h2>3) Why We Use Cookies</h2>
+          <ul>
+            <li><strong>Essential:</strong> Enable core features like cart, checkout, and account sign-in.</li>
+            <li><strong>Functional:</strong> Remember preferences (language, region, currency).</li>
+            <li><strong>Performance/Analytics:</strong> Understand usage, improve pages, fix issues.</li>
+            <li><strong>Advertising/Marketing:</strong> Measure campaigns and show relevant offers (where applicable).</li>
+            <li><strong>Security/Fraud:</strong> Detect suspicious activity and protect accounts.</li>
+          </ul>
+        </section>
+
+        <!-- 4 -->
+        <section id="categories" class="block">
+          <h2>4) Cookie Categories We Use</h2>
+          <div class="cookie-grid">
+            <div class="cookie-card">
+              <h3>Essential</h3>
+              <p>Required for the site to work (cart, checkout, authentication). Cannot be switched off in our systems.</p>
+            </div>
+            <div class="cookie-card">
+              <h3>Functional</h3>
+              <p>Remember choices (language, currency) to personalize your experience.</p>
+            </div>
+            <div class="cookie-card">
+              <h3>Performance</h3>
+              <p>Collect aggregated usage stats to help us improve speed, stability, and UX.</p>
+            </div>
+            <div class="cookie-card">
+              <h3>Marketing</h3>
+              <p>Used to deliver and measure promotions and ads that may be relevant to you.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section id="examples" class="block">
+          <h2>5) Examples of Cookies We May Use</h2>
+          <div class="table-wrap" role="region" aria-label="Cookie examples">
+            <table class="cookie-table">
+              <thead>
+                <tr>
+                  <th scope="col">Name</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">Provider</th>
+                  <th scope="col">Expiry</th>
+                  <th scope="col">Type</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>_session_id</td>
+                  <td>Maintains session, cart, and authentication state (essential)</td>
+                  <td>{{ siteName }}</td>
+                  <td>Session</td>
+                  <td>HTTP</td>
+                </tr>
+                <tr>
+                  <td>pref_locale</td>
+                  <td>Remembers language/region (functional)</td>
+                  <td>{{ siteName }}</td>
+                  <td>6 months</td>
+                  <td>HTTP</td>
+                </tr>
+                <tr>
+                  <td>ga_*</td>
+                  <td>Aggregated analytics on page views and events (performance)</td>
+                  <td>Analytics provider</td>
+                  <td>Up to 2 years</td>
+                  <td>HTTP</td>
+                </tr>
+                <tr>
+                  <td>ad_conv_*</td>
+                  <td>Measures ad conversions and suppresses repeated ads (marketing)</td>
+                  <td>Ads platform</td>
+                  <td>90 days</td>
+                  <td>HTTP</td>
+                </tr>
+                <tr>
+                  <td>risk_token</td>
+                  <td>Fraud detection and abuse prevention (security)</td>
+                  <td>{{ siteName }}</td>
+                  <td>30 days</td>
+                  <td>HTTP</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted small">Note: Cookie names/providers may change over time as we improve our stack.</p>
+        </section>
+
+        <!-- 6 -->
+        <section id="consent" class="block">
+          <h2>6) Consent &amp; Your Choices</h2>
+          <p>Where required by law, we will seek your consent for non-essential cookies. You can change your preferences at any time and also manage cookies via your browser settings.</p>
+          <ul>
+            <li>Essential cookies are always active to provide core functionality.</li>
+            <li>You may disable analytics/marketing cookies via preference tools or your browser.</li>
+          </ul>
+        </section>
+
+        <!-- 7 -->
+        <section id="manage" class="block">
+          <h2>7) How to Manage Cookies in Your Browser</h2>
+          <ul>
+            <li><strong>Clear or block cookies:</strong> Use your browser’s privacy settings to delete or block cookies.</li>
+            <li><strong>Private/Incognito mode:</strong> Prevents cookies from persisting after you close all windows.</li>
+            <li><strong>Do Not Track (DNT):</strong> Some browsers let you send a DNT signal; our response may vary based on legal/regulatory requirements and technical feasibility.</li>
+          </ul>
+          <p>Blocking certain cookies may impact features like checkout or sign-in.</p>
+        </section>
+
+        <!-- 8 -->
+        <section id="third" class="block">
+          <h2>8) Third-Party Cookies</h2>
+          <p>We may partner with analytics, advertising, anti-fraud, and payment providers. These third parties may set their own cookies and have their own policies. Please review their documentation for details and opt-out options.</p>
+        </section>
+
+        <!-- 9 -->
+        <section id="retention" class="block">
+          <h2>9) Retention</h2>
+          <p>Cookie lifetimes depend on their purpose and your browser settings. Session cookies expire when you close the browser; persistent cookies last until their expiry or until you delete them.</p>
+        </section>
+
+        <!-- 10 -->
+        <section id="changes" class="block">
+          <h2>10) Changes to This Policy</h2>
+          <p>We may update this Cookies Policy to reflect changes in our practices or legal requirements. We will post the new version with an updated date.</p>
+        </section>
+
+        <!-- 11 -->
+        <section id="contact" class="block">
+          <h2>11) Contact</h2>
+          <p>Questions about cookies? Email <a href="mailto:privacy@barigain.com">privacy&#64;barigain.com</a> or <a href="mailto:support@barigain.com">support&#64;barigain.com</a>. See also our <a routerLink="/privacy-policy">Privacy Policy</a> and <a routerLink="/terms-of-service">Terms of Service</a>.</p>
+        </section>
+
+        <!-- FAQ (Accordion) -->
+        <section id="faq" class="block">
+          <h2>FAQs</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('ck1')"
+              [attr.aria-expanded]="isOpen('ck1')"
+              aria-controls="answer-ck1">
+              <span>Do I have to accept all cookies?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('ck1') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('ck1')" id="answer-ck1">
+              <p>No. Essential cookies are required for the site to function; non-essential cookies are optional.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('ck2')"
+              [attr.aria-expanded]="isOpen('ck2')"
+              aria-controls="answer-ck2">
+              <span>Will blocking cookies break checkout?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('ck2') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('ck2')" id="answer-ck2">
+              <p>Blocking essential cookies may prevent checkout or sign-in from working properly.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('ck3')"
+              [attr.aria-expanded]="isOpen('ck3')"
+              aria-controls="answer-ck3">
+              <span>How often do you update your cookie list?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('ck3') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('ck3')" id="answer-ck3">
+              <p>We review and update technologies periodically as we improve our website and partnerships.</p>
+            </div>
+          </div>
+        </section>
+
+      </article>
+    </main>
+  </div>
+</section>
+
+<!-- JSON-LD العام (Organization/WebSite/Breadcrumb/WebPage) -->
+<script type="application/ld+json" [textContent]="structuredData"></script>
+
+<!-- JSON-LD: FAQPage لتحسين الظهور -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Do I have to accept all cookies?","acceptedAnswer":{"@type":"Answer","text":"No. Essential cookies are required for the site to function; non-essential cookies are optional."}},
+    {"@type":"Question","name":"Will blocking cookies break checkout?","acceptedAnswer":{"@type":"Answer","text":"Blocking essential cookies may prevent checkout or sign-in from working properly."}},
+    {"@type":"Question","name":"How often do you update your cookie list?","acceptedAnswer":{"@type":"Answer","text":"We review and update technologies periodically as we improve our website and partnerships."}}
+  ]
+}
+</script>
+
+<app-footer></app-footer>

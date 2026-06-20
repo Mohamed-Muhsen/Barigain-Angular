@@ -1,0 +1,100 @@
+:root{
+  --bg:#f7f9fc; --card:#fff; --border:#e6edf5; --text:#0b2239;
+  --muted:#6b7b91; --shadow:0 10px 24px rgba(2,28,58,.06);
+}
+
+.sr-hero{
+  background:
+    radial-gradient(120% 90% at 20% -10%, rgba(2,28,58,.06) 0%, rgba(2,28,58,0) 60%),
+    radial-gradient(120% 90% at 100% 10%, rgba(14,165,233,.08) 0%, rgba(14,165,233,0) 60%),
+    var(--bg);
+  border-bottom:1px solid var(--border);
+}
+.sr-hero .container{max-width:1100px;margin:0 auto;padding:48px 16px}
+.sr-hero h1{margin:0 0 8px;font-size:2.2rem;color:var(--text)}
+.muted{color:var(--muted)}
+
+.sr-wrap{background:var(--bg)}
+.sr-wrap .container{max-width:1100px;margin:0 auto;padding:24px 16px}
+
+.content{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:24px
+}
+.block{padding:8px 0 2px}
+.block+.block{border-top:1px dashed var(--border);margin-top:16px;padding-top:24px}
+
+.content h2{font-size:1.4rem;margin:8px 0 10px;color:var(--text)}
+.content h3{font-size:1.05rem;margin:10px 0 6px;color:var(--text)}
+.content p,.content li{color:var(--text);line-height:1.7}
+.content ul, .content ol{padding-inline-start:1.2rem}
+.content a{text-decoration:underline}
+
+/* ===== Accordion styles for FAQ ===== */
+
+.faq-item{
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:var(--shadow);
+  margin-bottom:10px;
+  overflow:hidden;
+}
+
+.faq-question{
+  width:100%;
+  padding:14px 18px;
+  background:transparent;
+  border:0;
+  outline:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:1rem;
+  font-weight:600;
+  color:var(--text);
+  text-align:left;
+  cursor:pointer;
+}
+
+.faq-question span{
+  pointer-events:none;
+}
+
+.faq-question:hover{
+  background:#f5f7ff;
+}
+
+.icon{
+  font-size:1.5rem;
+  font-weight:600;
+  color:var(--muted);
+}
+
+.faq-answer{
+  max-height:0;
+  opacity:0;
+  overflow:hidden;
+  padding:0 18px;
+  border-top:1px solid var(--border);
+  transition:max-height .3s ease, opacity .3s ease, padding .3s ease;
+}
+
+.faq-answer.open{
+  max-height:500px;
+  opacity:1;
+  padding:12px 18px 16px;
+}
+
+.faq-answer p{
+  margin:0;
+}
+
+/* Responsive */
+@media (max-width:900px){
+  .sr-hero .container,.sr-wrap .container{padding:20px 12px}
+  .content{padding:18px}
+}

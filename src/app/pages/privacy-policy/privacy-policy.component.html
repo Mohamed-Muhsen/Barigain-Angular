@@ -1,0 +1,242 @@
+<app-navbar></app-navbar>
+
+<section class="pp-hero" role="banner" aria-label="Privacy banner">
+  <br /><br />
+  <div class="container">
+    <h1>Privacy Policy</h1>
+    <p class="muted">Last updated: {{ updatedOn }} — {{ siteName }}</p>
+  </div>
+</section>
+
+<section class="pp-wrap">
+  <div class="container">
+    <main class="content" role="main" aria-label="Privacy Policy">
+      <article>
+        <section id="intro" class="block">
+          <h2>1) Introduction</h2>
+          <p>
+            At <strong>{{ siteName }}</strong>, we value your privacy and are committed to protecting it. This Privacy Policy explains what information we collect, how we use it, whom we share it with, and what choices and rights you have. It applies to our website, landing pages, emails, checkout flows, and any related services (“Services”).
+          </p>
+          <p>
+            By using the Services, you agree to this Policy and our
+            <a routerLink="/terms-of-service">Terms of Service</a>. If you do not agree, please discontinue use.
+          </p>
+        </section>
+
+        <section id="who" class="block">
+          <h2>2) Who We Are</h2>
+          <p><strong>{{ siteName }}</strong> is an e-commerce brand focused on protein powders and performance nutrition. References to “we”, “us”, or “our” mean {{ siteName }}.</p>
+          <p>
+            Contact:
+            <a href="mailto:privacy@barigain.com">privacy&#64;barigain.com</a> —
+            Support:
+            <a href="mailto:support@barigain.com">support&#64;barigain.com</a>.
+          </p>
+        </section>
+
+        <section id="scope" class="block">
+          <h2>3) Scope</h2>
+          <p>This Policy covers personal data processed when you browse our site, create an account, place orders, subscribe to marketing, interact with support, or participate in promotions. Additional notices may apply to specific programs and will be presented alongside them.</p>
+        </section>
+
+        <section id="data-we-collect" class="block">
+          <h2>4) Data We Collect</h2>
+          <ul>
+            <li><strong>Account Data:</strong> name, email, phone (optional), hashed password.</li>
+            <li><strong>Order &amp; Fulfillment:</strong> billing/shipping addresses, items purchased, delivery preferences, invoices.</li>
+            <li><strong>Payments:</strong> tokens/IDs from payment processors (we do not store full card numbers).</li>
+            <li><strong>Device &amp; Usage:</strong> IP address, approximate location, browser/OS, referral URLs, pages viewed, session metadata, clickstream.</li>
+            <li><strong>Support:</strong> messages, attachments, call/chat transcripts.</li>
+            <li><strong>Marketing Preferences:</strong> opt-in/opt-out status, campaign engagement (opens/clicks).</li>
+            <li><strong>Cookies &amp; similar tech:</strong> please see our <a routerLink="/cookies">Cookies Policy</a>.</li>
+          </ul>
+        </section>
+
+        <section id="sources" class="block">
+          <h2>5) Sources of Data</h2>
+          <ul>
+            <li><strong>Direct:</strong> forms, checkout, account settings, support.</li>
+            <li><strong>Automatic:</strong> cookies, pixels, and SDKs when you browse our site.</li>
+            <li><strong>Third-party:</strong> payment gateways, carriers, analytics, ad platforms, social sign-in (where used).</li>
+          </ul>
+        </section>
+
+        <section id="uses" class="block">
+          <h2>6) How We Use Data</h2>
+          <ul>
+            <li>Provide, operate, and improve the Store and Services.</li>
+            <li>Process orders, payments, and deliveries.</li>
+            <li>Send transactional messages (confirmations, receipts, shipping updates).</li>
+            <li>Personalize content, recommendations, and offers.</li>
+            <li>Measure performance, run analytics, and fix issues.</li>
+            <li>Detect and prevent fraud, abuse, and security incidents.</li>
+            <li>Comply with legal obligations (tax, accounting, regulatory requests).</li>
+          </ul>
+        </section>
+
+        <section id="lawful-basis" class="block">
+          <h2>7) Legal Bases (where GDPR applies)</h2>
+          <ul>
+            <li><strong>Contract:</strong> to fulfill your orders and provide Services.</li>
+            <li><strong>Consent:</strong> for marketing emails/SMS or non-essential cookies.</li>
+            <li><strong>Legitimate Interests:</strong> to improve Services, secure our platform, and prevent fraud.</li>
+            <li><strong>Legal Obligation:</strong> to keep records and comply with applicable law.</li>
+          </ul>
+        </section>
+
+        <section id="sharing" class="block">
+          <h2>8) Sharing &amp; Disclosure</h2>
+          <p>We share personal data only as needed to operate the Services or where required by law:</p>
+          <ul>
+            <li><strong>Payment processors &amp; banks</strong> to handle transactions.</li>
+            <li><strong>Shipping carriers &amp; logistics</strong> to deliver orders and handle returns.</li>
+            <li><strong>Customer communications</strong> (email/SMS providers) for notifications and support.</li>
+            <li><strong>Analytics, anti-fraud &amp; security</strong> partners to protect and improve Services.</li>
+            <li><strong>Professional advisors</strong> (legal, accounting) under confidentiality.</li>
+            <li><strong>Authorities</strong> when required to comply with law or to protect rights and safety.</li>
+          </ul>
+          <p>We do <strong>not</strong> sell your personal data.</p>
+        </section>
+
+        <section id="ads" class="block">
+          <h2>9) Advertising &amp; Personalization</h2>
+          <p>We may use cookies and identifiers to measure campaigns and show relevant offers. You can opt out of marketing communications at any time and manage cookies in your browser or via our <a routerLink="/cookies">Cookies Policy</a>.</p>
+        </section>
+
+        <section id="retention" class="block">
+          <h2>10) Data Retention</h2>
+          <p>We keep data for as long as necessary to provide Services, resolve disputes, and meet legal obligations. Typical periods include:</p>
+          <ul>
+            <li>Account data: retained while your account is active and for a reasonable period after deletion.</li>
+            <li>Orders/invoices: retained to meet tax/accounting laws (often up to 10 years, depending on jurisdiction).</li>
+            <li>Support tickets: retained for quality assurance and compliance.</li>
+          </ul>
+        </section>
+
+        <section id="rights" class="block">
+          <h2>11) Your Rights</h2>
+          <p>Depending on your location, you may have rights to access, correct, delete, or restrict processing of your personal data, as well as data portability and the right to object. You can also withdraw consent for marketing at any time.</p>
+          <p>To make a request, contact <a href="mailto:privacy@barigain.com">privacy&#64;barigain.com</a>. We may ask for verification to protect your account.</p>
+        </section>
+
+        <section id="cookies" class="block">
+          <h2>12) Cookies &amp; Similar Technologies</h2>
+          <p>We use essential, performance, and marketing cookies. Essential cookies enable core features like checkout. Performance cookies help us understand site usage. Marketing cookies support personalized offers and ad measurement. Manage preferences via your browser settings; see our <a routerLink="/cookies">Cookies Policy</a> for details.</p>
+        </section>
+
+        <section id="security" class="block">
+          <h2>13) Security</h2>
+          <p>We apply administrative, technical, and organizational measures to safeguard data. No method is 100% secure; please use strong passwords, enable multi-factor authentication if available, and be wary of phishing attempts.</p>
+        </section>
+
+        <section id="children" class="block">
+          <h2>14) Children’s Privacy</h2>
+          <p>Our Services are not directed to children under the applicable age threshold in your jurisdiction. We do not knowingly collect data from children. If you believe a child has provided data, contact us and we will take appropriate steps.</p>
+        </section>
+
+        <section id="intl" class="block">
+          <h2>15) International Transfers</h2>
+          <p>Where data is processed outside your country, we implement appropriate safeguards (e.g., standard contractual clauses or equivalent). Partners are required to protect data consistent with this Policy and applicable laws.</p>
+        </section>
+
+        <section id="dnd" class="block">
+          <h2>16) Marketing Preferences</h2>
+          <p>You can unsubscribe from marketing emails using the link in the message or by contacting us. Transactional messages (e.g., order confirmations) are not marketing and will continue as needed to provide the Services.</p>
+        </section>
+
+        <section id="user-content" class="block">
+          <h2>17) User Content &amp; Reviews</h2>
+          <p>When you submit reviews or comments, we may display your first name and review content on product pages. Please do not include sensitive information. We may moderate content for compliance and safety.</p>
+        </section>
+
+        <section id="automated" class="block">
+          <h2>18) Automated Decision-Making</h2>
+          <p>We may use automated systems to detect fraud or suspicious activity (e.g., velocity checks). These systems help keep the platform safe. You can contact support to request human review of decisions that significantly affect you.</p>
+        </section>
+
+        <section id="third" class="block">
+          <h2>19) Third-Party Links &amp; Services</h2>
+          <p>Our website may include links to third-party sites and embedded content. We are not responsible for their privacy practices. Please review their policies before providing information.</p>
+        </section>
+
+        <section id="updates" class="block">
+          <h2>20) Changes to This Policy</h2>
+          <p>We may update this Policy to reflect changes in our practices or legal requirements. We will post the new version with an updated date. Significant changes may be communicated via email or site notices.</p>
+        </section>
+
+        <section id="contact" class="block">
+          <h2>21) Contact Us</h2>
+          <p>Questions or requests? Email <a href="mailto:privacy@barigain.com">privacy&#64;barigain.com</a> or <a href="mailto:support@barigain.com">support&#64;barigain.com</a>. For terms and cookies, see <a routerLink="/terms-of-service">Terms of Service</a> and <a routerLink="/cookies">Cookies Policy</a>.</p>
+        </section>
+
+        <!-- FAQ (Accordion for UX + still good for SEO) -->
+        <section id="faq" class="block">
+          <h2>FAQs</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('pp1')"
+              [attr.aria-expanded]="isOpen('pp1')"
+              aria-controls="answer-pp1">
+              <span>How can I access or delete my data?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('pp1') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('pp1')" id="answer-pp1">
+              <p>Send a request to <a href="mailto:privacy@barigain.com">privacy&#64;barigain.com</a> from your registered email. We may require verification for security.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('pp2')"
+              [attr.aria-expanded]="isOpen('pp2')"
+              aria-controls="answer-pp2">
+              <span>Do you share data with advertisers?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('pp2') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('pp2')" id="answer-pp2">
+              <p>We may share pseudonymous identifiers for measurement and personalization. You can opt-out of marketing and manage cookies as described above.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('pp3')"
+              [attr.aria-expanded]="isOpen('pp3')"
+              aria-controls="answer-pp3">
+              <span>How long do you keep order data?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('pp3') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('pp3')" id="answer-pp3">
+              <p>We retain invoices to meet legal obligations (often up to 10 years, depending on jurisdiction).</p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+</section>
+
+<!-- FAQPage JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"How can I access or delete my data?","acceptedAnswer":{"@type":"Answer","text":"Email privacy@barigain.com from your registered email. We may require verification for security."}},
+    {"@type":"Question","name":"Do you share data with advertisers?","acceptedAnswer":{"@type":"Answer","text":"We may share pseudonymous identifiers for ad measurement. You can opt out of marketing and manage cookies."}},
+    {"@type":"Question","name":"How long do you keep order data?","acceptedAnswer":{"@type":"Answer","text":"Invoices and order metadata may be kept to meet legal obligations (often up to 10 years)."}}
+  ]
+}
+</script>
+
+<!-- JSON-LD العام (Organization/WebSite/Breadcrumb/WebPage) -->
+<script type="application/ld+json" [textContent]="structuredData"></script>
+
+<app-footer></app-footer>

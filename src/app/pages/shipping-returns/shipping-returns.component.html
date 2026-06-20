@@ -1,0 +1,418 @@
+<app-navbar></app-navbar>
+
+<section class="sr-hero" role="banner" aria-label="Shipping & Returns banner">
+  <div class="container">
+    <br><br>
+    <h1>Shipping &amp; Returns</h1>
+    <p class="muted">Last updated: {{ updatedOn }} — {{ siteName }}</p>
+  </div>
+</section>
+
+<section class="sr-wrap">
+  <div class="container">
+    <main class="content" role="main" aria-label="Shipping & Returns">
+      <article>
+        <!-- 1 -->
+        <section id="overview" class="block">
+          <h2>1) Overview</h2>
+          <p>
+            Below you’ll find our complete policy for shipping, delivery,
+            returns, exchanges, and refunds on <strong>{{ siteName }}</strong
+            >. For legal terms, also review our
+            <a routerLink="/terms-of-service">Terms of Service</a> and
+            <a routerLink="/privacy-policy">Privacy Policy</a>.
+          </p>
+        </section>
+
+        <!-- 2 -->
+        <section id="processing" class="block">
+          <h2>2) Order Processing Times</h2>
+          <ul>
+            <li>
+              <strong>Business days:</strong> Orders placed on business days are
+              typically processed within 1–2 business days.
+            </li>
+            <li>
+              <strong>Peaks/holidays:</strong> During peak seasons and holidays,
+              processing may take longer.
+            </li>
+            <li>
+              <strong>Verification:</strong> Orders may be subject to
+              verification (e.g., fraud checks, address validation).
+            </li>
+          </ul>
+        </section>
+
+        <!-- 3 -->
+        <section id="shipping-methods" class="block">
+          <h2>3) Shipping Methods &amp; Speeds</h2>
+          <p>
+            Available shipping options are shown at checkout based on your
+            location and cart contents.
+          </p>
+          <ul>
+            <li>
+              <strong>Standard:</strong> Cost-effective delivery within the
+              estimated window shown at checkout.
+            </li>
+            <li>
+              <strong>Expedited (where available):</strong> Faster delivery for
+              an additional fee.
+            </li>
+            <li>
+              <strong>International:</strong> Delivery times vary by carrier and
+              customs clearance.
+            </li>
+          </ul>
+          <p>
+            <em>Note:</em> Delivery estimates are not guarantees. Weather,
+            customs, or carrier constraints may cause delays.
+          </p>
+        </section>
+
+        <!-- 4 -->
+        <section id="fees" class="block">
+          <h2>4) Shipping Fees, Duties &amp; Taxes</h2>
+          <ul>
+            <li>
+              Shipping fees are calculated at checkout and depend on method,
+              weight, and destination.
+            </li>
+            <li>
+              International orders may incur duties, VAT, or brokerage fees
+              collected by the carrier or local authorities.
+            </li>
+            <li>
+              Any such fees are the recipient’s responsibility unless explicitly
+              stated otherwise.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 5 -->
+        <section id="addresses" class="block">
+          <h2>5) Address Accuracy &amp; Delivery Attempts</h2>
+          <ul>
+            <li>
+              Please enter a complete, accurate address and include
+              apartment/suite numbers where applicable.
+            </li>
+            <li>
+              We are not responsible for failed deliveries due to incorrect or
+              incomplete addresses.
+            </li>
+            <li>
+              If a package is returned to sender due to address issues,
+              reshipment fees may apply.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 6 -->
+        <section id="tracking" class="block">
+          <h2>6) Tracking &amp; Notifications</h2>
+          <ul>
+            <li>
+              We provide tracking details via email as soon as the order ships.
+            </li>
+            <li>
+              Allow up to 24–48 hours for tracking updates to appear on the
+              carrier’s site.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 7 -->
+        <section id="risk" class="block">
+          <h2>7) Risk of Loss &amp; Inspection</h2>
+          <ul>
+            <li>
+              Risk of loss may pass to you upon delivery to the carrier where
+              permitted by law.
+            </li>
+            <li>
+              Inspect your package upon receipt and report damage or missing
+              items within 48 hours.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 8 -->
+        <section id="restrictions" class="block">
+          <h2>8) Shipping Restrictions</h2>
+          <ul>
+            <li>
+              Certain destinations may have restrictions on nutritional
+              products; please check local regulations.
+            </li>
+            <li>
+              We do not ship to P.O. boxes in some regions, and some carriers
+              may require a physical address.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 9 -->
+        <section id="returns" class="block">
+          <h2>9) Returns Eligibility</h2>
+          <ul>
+            <li>
+              <strong>Unopened items:</strong> Returnable within 14 days of
+              delivery in original, sealed condition.
+            </li>
+            <li>
+              <strong>Opened consumables:</strong> Not returnable for
+              hygiene/safety reasons unless defective or incorrect.
+            </li>
+            <li>
+              <strong>Return authorization:</strong> Contact support before
+              sending items back to obtain return instructions.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 10 -->
+        <section id="how-to-return" class="block">
+          <h2>10) How to Start a Return</h2>
+          <ol>
+            <li>
+              Locate your order number (in your order email or account history).
+            </li>
+            <li>
+              Contact support at
+              <a href="mailto:support@barigain.com">support&#64;barigain.com</a>
+              with photos if the product is damaged or incorrect.
+            </li>
+            <li>
+              We’ll respond with next steps, and where applicable, a return
+              label.
+            </li>
+            <li>
+              Pack the item securely and include any accessories/packaging
+              originally provided.
+            </li>
+          </ol>
+        </section>
+
+        <!-- 11 -->
+        <section id="refunds" class="block">
+          <h2>11) Refunds &amp; Processing Times</h2>
+          <ul>
+            <li>
+              Refunds are issued to the original payment method after we receive
+              and inspect returned items.
+            </li>
+            <li>
+              Processing may take 5–10 business days after approval; bank
+              timelines can vary.
+            </li>
+            <li>
+              Shipping fees are generally non-refundable unless the return is
+              due to our error.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 12 -->
+        <section id="exchanges" class="block">
+          <h2>12) Exchanges</h2>
+          <p>
+            Need a different flavor or item? Where inventory allows, we can
+            process an exchange after we receive the returned product in
+            acceptable condition.
+          </p>
+        </section>
+
+        <!-- 13 -->
+        <section id="wrong-damaged" class="block">
+          <h2>13) Wrong/Damaged Items</h2>
+          <p>
+            If you received the wrong item or your order arrived damaged,
+            contact us within 48 hours with photos. We’ll arrange a replacement
+            or refund as appropriate.
+          </p>
+        </section>
+
+        <!-- 14 -->
+        <section id="nonreturnable" class="block">
+          <h2>14) Non-Returnable Items</h2>
+          <ul>
+            <li>Opened nutrition products (unless defective).</li>
+            <li>Items not in their original condition/packaging.</li>
+            <li>
+              Gift cards and promotional items (except where required by law).
+            </li>
+          </ul>
+        </section>
+
+        <!-- 15 -->
+        <section id="international" class="block">
+          <h2>15) International Returns</h2>
+          <p>
+            International customers are responsible for return shipping costs
+            unless the return is due to our error. Customs duties and taxes are
+            generally non-refundable by {{ siteName }}; consult your local
+            customs office for potential reclaim.
+          </p>
+        </section>
+
+        <!-- 16 -->
+        <section id="lost" class="block">
+          <h2>16) Lost or Stolen Packages</h2>
+          <p>
+            If tracking shows “delivered” but you didn’t receive the package,
+            check with neighbors/building management first. Then contact
+            support—we’ll assist with a carrier investigation. Resolution
+            depends on the carrier’s findings.
+          </p>
+        </section>
+
+        <!-- 17 -->
+        <section id="promo" class="block">
+          <h2>17) Promotions &amp; Gifts with Purchase</h2>
+          <ul>
+            <li>
+              Promotional items must be returned if a qualifying order is
+              returned; otherwise, their value may be deducted from the refund.
+            </li>
+            <li>
+              Coupon codes are not redeemable for cash and may not be combined
+              unless explicitly stated.
+            </li>
+          </ul>
+        </section>
+
+        <!-- 18 -->
+        <section id="contact" class="block">
+          <h2>18) Contact</h2>
+          <p>
+            Questions about shipping or returns? Email
+            <a href="mailto:support@barigain.com">support&#64;barigain.com</a>.
+            For legal terms, see
+            <a routerLink="/terms-of-service">Terms of Service</a>. For privacy,
+            see <a routerLink="/privacy-policy">Privacy Policy</a>.
+          </p>
+        </section>
+
+        <!-- FAQ (Accordion) -->
+        <section id="faq" class="block">
+          <h2>FAQs</h2>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('sr1')"
+              [attr.aria-expanded]="isOpen('sr1')"
+              aria-controls="answer-sr1">
+              <span>How fast will my order ship?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('sr1') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('sr1')" id="answer-sr1">
+              <p>
+                Most orders ship within 1–2 business days after processing.
+                Delivery estimates are shown at checkout.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('sr2')"
+              [attr.aria-expanded]="isOpen('sr2')"
+              aria-controls="answer-sr2">
+              <span>Can I cancel my order?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('sr2') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('sr2')" id="answer-sr2">
+              <p>
+                If the order hasn’t been processed for shipping, contact support
+                and we’ll try to cancel. We cannot guarantee cancellation after
+                the order enters the fulfillment stage.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button
+              class="faq-question"
+              type="button"
+              (click)="toggle('sr3')"
+              [attr.aria-expanded]="isOpen('sr3')"
+              aria-controls="answer-sr3">
+              <span>How long do refunds take?</span>
+              <span class="icon" aria-hidden="true">{{ isOpen('sr3') ? '−' : '+' }}</span>
+            </button>
+            <div class="faq-answer" [class.open]="isOpen('sr3')" id="answer-sr3">
+              <p>
+                Typically 5–10 business days after approval and receipt of
+                returned items; bank timelines may vary.
+              </p>
+            </div>
+          </div>
+        </section>
+      </article>
+    </main>
+  </div>
+</section>
+
+<!-- JSON-LD العام (Organization/WebSite/Breadcrumb/WebPage) -->
+<script type="application/ld+json" [textContent]="structuredData"></script>
+
+<!-- JSON-LD: ReturnPolicy -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MerchantReturnPolicy",
+    "name": "Barigain Return Policy",
+    "isProductReturnable": "https://schema.org/Returnable",
+    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+    "merchantReturnDays": 14,
+    "returnMethod": "https://schema.org/ReturnByMail",
+    "applicableCountry": "EG",
+    "returnShippingFeesAmount": {
+      "@type": "MonetaryAmount",
+      "currency": "EGP",
+      "value": "variable"
+    },
+    "returnFees": "https://schema.org/OriginalShippingFeesAndReturnFees"
+  }
+</script>
+
+<!-- JSON-LD: FAQPage -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How fast will my order ship?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most orders ship within 1–2 business days after processing. Delivery estimates are shown at checkout."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I cancel my order?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If the order hasn’t been processed for shipping, contact support and we’ll try to cancel. We cannot guarantee cancellation once fulfillment begins."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long do refunds take?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Typically 5–10 business days after approval and receipt of returned items; bank timelines may vary."
+        }
+      }
+    ]
+  }
+</script>
+
+<app-footer></app-footer>

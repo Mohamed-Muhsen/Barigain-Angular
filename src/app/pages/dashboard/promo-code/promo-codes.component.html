@@ -1,0 +1,386 @@
+<div class="dashboard-shell">
+  <aside class="sidebar" [ngClass]="{ closed: isSidebarClosed }">
+    <div class="logo-section">
+      <img
+        src="assets/images/newlogo.png"
+        class="logo"
+        alt="Barigain Logo"
+        loading="lazy"
+      />
+
+      <div>
+        <h4 id="logo-text">Barigain</h4>
+      </div>
+    </div>
+
+    <nav class="sidebar-menu" aria-label="Dashboard navigation">
+      <ul>
+        <li>
+          <a [routerLink]="['/dashboard/products']" routerLinkActive="active-link">
+            <i class="fas fa-boxes" aria-hidden="true"></i>
+            Products
+          </a>
+        </li>
+
+                <li>
+          <a [routerLink]="['/dashboard/orders']" routerLinkActive="active-link">
+            <i class="fas fa-truck" aria-hidden="true"></i>
+            Orders
+          </a>
+        </li>
+
+        
+        <li>
+          <a [routerLink]="['/dashboard/offers']" routerLinkActive="active-link">
+            <i class="fas fa-tags" aria-hidden="true"></i>
+            Offers
+          </a>
+        </li>
+
+  <li>
+          <a [routerLink]="['/dashboard/promo-codes']" routerLinkActive="active-link">
+            <i class="fas fa-percent" aria-hidden="true"></i>
+            Promo Codes
+          </a>
+        </li>
+
+
+        <li>
+          <a [routerLink]="['/dashboard/contact-us']" routerLinkActive="active-link">
+            <i class="fas fa-headset" aria-hidden="true"></i>
+            Contact Us
+          </a>
+        </li>
+
+
+        <li>
+          <a [routerLink]="['/dashboard/career']" routerLinkActive="active-link">
+            <i class="fas fa-briefcase" aria-hidden="true"></i>
+            Career
+          </a>
+        </li>
+
+        <li>
+          <a [routerLink]="['/dashboard/newsletter']" routerLinkActive="active-link">
+            <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+            Newsletter
+          </a>
+        </li>
+
+
+      
+
+        <li>
+          <button type="button" class="logout-link" (click)="logout()">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+            Logout
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+
+  <div
+    class="sidebar-backdrop"
+    [class.show]="!isSidebarClosed"
+    (click)="closeSidebarOnMobile()"
+  ></div>
+
+  <section class="main-content" [ngClass]="{ expanded: isSidebarClosed }">
+    <header [ngClass]="{ expanded: isSidebarClosed }">
+      <button
+        type="button"
+        class="menu-toggle"
+        (click)="toggleSidebar()"
+        aria-label="Toggle sidebar"
+      >
+        <i class="fas fa-bars" aria-hidden="true"></i>
+        <span>{{ isSidebarClosed ? 'Show Menu' : 'Hide Menu' }}</span>
+      </button>
+
+      <div class="header-logo">
+        <i class="fas fa-user-circle" aria-hidden="true"></i>
+
+        <div>
+          <h3>Dr. Karim</h3>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section class="page-hero" aria-labelledby="promoTableTitle">
+        <div>
+          <span class="section-eyebrow">
+            <span class="badge-dot"></span>
+            Promo Codes
+          </span>
+
+          <h1 id="promoTableTitle">
+            Manage <span>Promo Codes</span>
+          </h1>
+
+          <p>
+            Create, edit and manage fixed discount codes used by customers at checkout.
+          </p>
+        </div>
+
+        <button
+          class="add-btn"
+          type="button"
+          (click)="openAddModal()"
+          aria-label="Add Promo Code"
+        >
+          <i class="fas fa-plus" aria-hidden="true"></i>
+          Add Promo Code
+        </button>
+      </section>
+
+      <section class="dashboard-card">
+        <div class="dashboard-header">
+          <div class="stats">
+            <article>
+              <strong>{{ codes.length }}</strong>
+              <span>Total Codes</span>
+            </article>
+
+            <article>
+              <strong>{{ filtered.length }}</strong>
+              <span>Shown Results</span>
+            </article>
+
+            <article>
+              <strong>{{ activeCount }}</strong>
+              <span>Active Codes</span>
+            </article>
+          </div>
+
+          <div class="search-container">
+            <i class="fas fa-search" aria-hidden="true"></i>
+
+            <input
+              type="text"
+              class="search-input"
+              placeholder="Search promo code..."
+              [(ngModel)]="searchTerm"
+              (input)="applyFilter()"
+              aria-label="Search Promo Code"
+            />
+          </div>
+        </div>
+
+        <div class="table-state" *ngIf="isLoading">
+          <span class="loader"></span>
+          <p>Loading promo codes...</p>
+        </div>
+
+        <div class="empty-state" *ngIf="!isLoading && filtered.length === 0">
+          <div class="empty-icon">
+            <i class="fas fa-percent" aria-hidden="true"></i>
+          </div>
+
+          <h3>No promo codes found</h3>
+          <p>Try another search keyword or add a new promo code.</p>
+        </div>
+
+        <div class="table-wrap" *ngIf="!isLoading && filtered.length > 0">
+          <table class="promo-table" aria-label="Promo Codes Table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Code</th>
+                <th>Discount Type</th>
+                <th>Discount Amount</th>
+                <th>Status</th>
+                <th>Created At</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let c of filtered; let i = index; trackBy: trackByPromoId">
+                <td>{{ i + 1 }}</td>
+
+                <td class="code-cell">
+                  <span>{{ c.code }}</span>
+
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    (click)="copyToClipboard(c.code)"
+                    [attr.aria-label]="'Copy promo code ' + c.code"
+                  >
+                    <i class="fas fa-copy" aria-hidden="true"></i>
+                  </button>
+                </td>
+
+                <td>{{ displayDiscountType(c.discountType) }}</td>
+
+                <td class="amount-cell">
+                  {{ c.discountAmount | number:'1.0-0' }} EGP
+                </td>
+
+                <td>
+                  <span class="status-chip" [class.active]="c.isActive" [class.inactive]="!c.isActive">
+                    {{ c.isActive ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+
+                <td>{{ c.createdAt ? (c.createdAt | date:'medium') : '-' }}</td>
+
+                <td>
+                  <div class="action-buttons">
+                    <button class="edit-btn" type="button" (click)="editCode(c)">
+                      <i class="fas fa-edit" aria-hidden="true"></i>
+                      Edit
+                    </button>
+
+                    <button class="delete-btn" type="button" (click)="confirmDelete(c.id)">
+                      <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                      Delete
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </section>
+</div>
+
+<!-- Add Modal -->
+<div
+  class="modal"
+  [class.show]="isAddModalOpen"
+  *ngIf="isAddModalOpen"
+  (click)="closeAddModal()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="addModalTitle"
+>
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button type="button" class="close-btn" (click)="closeAddModal()" aria-label="Close Add Modal">
+      &times;
+    </button>
+
+    <div class="modal-head">
+      <span class="modal-icon">
+        <i class="fas fa-percent" aria-hidden="true"></i>
+      </span>
+
+      <div>
+        <h3 id="addModalTitle">Add Promo Code</h3>
+        <p>Create a fixed discount code for customers.</p>
+      </div>
+    </div>
+
+    <form #addForm="ngForm" (ngSubmit)="addPromoCode(addForm)" class="promo-form">
+      <div class="form-group">
+        <label for="code">Code</label>
+        <input
+          id="code"
+          type="text"
+          [(ngModel)]="newCode.code"
+          name="code"
+          required
+          placeholder="Example: SAVE50"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="amount">Discount Amount</label>
+        <input
+          id="amount"
+          type="number"
+          min="1"
+          [(ngModel)]="newCode.discountAmount"
+          name="discountAmount"
+          required
+          placeholder="Example: 50"
+        />
+      </div>
+
+      <div class="readonly-flag">
+        <i class="fas fa-lock" aria-hidden="true"></i>
+        Discount type is fixed amount.
+      </div>
+
+      <button type="submit" class="save-btn" [disabled]="addForm.invalid || isSaving">
+        <span *ngIf="!isSaving">Add Promo Code</span>
+        <span *ngIf="isSaving">Saving...</span>
+        <span class="btn-loader" *ngIf="isSaving"></span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div
+  class="modal"
+  [class.show]="isEditModalOpen"
+  *ngIf="isEditModalOpen && selectedCode"
+  (click)="closeEditModal()"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="editModalTitle"
+>
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <button type="button" class="close-btn" (click)="closeEditModal()" aria-label="Close Edit Modal">
+      &times;
+    </button>
+
+    <div class="modal-head">
+      <span class="modal-icon">
+        <i class="fas fa-edit" aria-hidden="true"></i>
+      </span>
+
+      <div>
+        <h3 id="editModalTitle">Edit Promo Code</h3>
+        <p>Update code and discount amount.</p>
+      </div>
+    </div>
+
+    <form #editForm="ngForm" (ngSubmit)="updatePromoCode(editForm)" class="promo-form">
+      <div class="form-group">
+        <label for="edit-code">Code</label>
+        <input
+          id="edit-code"
+          type="text"
+          [(ngModel)]="selectedCode.code"
+          name="editCode"
+          required
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="edit-amount">Discount Amount</label>
+        <input
+          id="edit-amount"
+          type="number"
+          min="1"
+          [(ngModel)]="selectedCode.discountAmount"
+          name="editDiscountAmount"
+          required
+        />
+      </div>
+
+      <label class="switch-row">
+        <input
+          type="checkbox"
+          [(ngModel)]="selectedCode.isActive"
+          name="editIsActive"
+        />
+        <span>Active promo code</span>
+      </label>
+
+      <button type="submit" class="save-btn" [disabled]="editForm.invalid || isSaving">
+        <span *ngIf="!isSaving">Update Promo Code</span>
+        <span *ngIf="isSaving">Updating...</span>
+        <span class="btn-loader" *ngIf="isSaving"></span>
+      </button>
+    </form>
+  </div>
+</div>

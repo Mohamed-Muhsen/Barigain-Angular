@@ -1,0 +1,269 @@
+<app-navbar></app-navbar>
+
+<main class="contact-page">
+  <section class="contact-hero" role="region" aria-label="Contact page banner">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+
+    <div class="contact-hero-content">
+      <span class="section-eyebrow">
+        <span class="badge-dot"></span>
+        Contact Us
+      </span>
+
+      <h1>
+        Let’s talk with <span>Barigain</span>
+      </h1>
+
+      <p>
+        Have a question, feedback or business request? Send us a message and our
+        team will get back to you.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact" aria-labelledby="contactHeading">
+    <div class="contact-container">
+      <div class="contact-info">
+        <span class="section-eyebrow">
+          <span class="badge-dot"></span>
+          Get in touch
+        </span>
+
+        <h2 id="contactHeading">
+          Contact <span>Barigain</span>
+        </h2>
+
+        <p class="contact-desc">
+          Fill out the form and we’ll help you with products, offers, orders or
+          general questions.
+        </p>
+
+        <div class="info-cards">
+          <article class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+            </div>
+
+            <div>
+              <strong>Email</strong>
+   <a href="mailto:info2barigaincare&#64;gmail.com">
+  info2barigaincare&#64;gmail.com
+</a>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-phone" aria-hidden="true"></i>
+            </div>
+
+            <div>
+              <strong>Phone</strong>
+              <a href="tel:+201553308298">
+                +20 155 330 8298
+              </a>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-icon">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            </div>
+
+            <div>
+              <strong>Location</strong>
+              <span>Alexandria, Egypt</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <form
+        [formGroup]="contactForm"
+        (ngSubmit)="submitContact()"
+        class="contact-form"
+        role="form"
+        aria-labelledby="contactHeading"
+        novalidate
+      >
+        <div class="form-box" [attr.aria-busy]="loading ? 'true' : 'false'">
+          <div class="form-head">
+            <h3>Send Message</h3>
+            <p>We usually reply as soon as possible.</p>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+                placeholder="Enter first name"
+                autocomplete="given-name"
+                [attr.aria-invalid]="firstName.invalid && firstName.touched ? 'true' : 'false'"
+                [attr.aria-describedby]="firstName.invalid ? 'firstNameError' : null"
+              />
+
+              <small
+                id="firstNameError"
+                class="error-msg"
+                aria-live="polite"
+                *ngIf="firstName.touched && firstName.hasError('required')"
+              >
+                First name is required.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+                placeholder="Enter last name"
+                autocomplete="family-name"
+                [attr.aria-invalid]="lastName.invalid && lastName.touched ? 'true' : 'false'"
+                [attr.aria-describedby]="lastName.invalid ? 'lastNameError' : null"
+              />
+
+              <small
+                id="lastNameError"
+                class="error-msg"
+                aria-live="polite"
+                *ngIf="lastName.touched && lastName.hasError('required')"
+              >
+                Last name is required.
+              </small>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="email">Email</label>
+
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="Enter email address"
+                autocomplete="email"
+                inputmode="email"
+                [attr.aria-invalid]="email.invalid && email.touched ? 'true' : 'false'"
+                [attr.aria-describedby]="email.invalid ? 'emailError' : null"
+              />
+
+              <small
+                id="emailError"
+                class="error-msg"
+                aria-live="polite"
+                *ngIf="email.touched && email.hasError('required')"
+              >
+                Email is required.
+              </small>
+
+              <small
+                class="error-msg"
+                aria-live="polite"
+                *ngIf="email.touched && email.hasError('email')"
+              >
+                Please enter a valid email.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone</label>
+
+              <input
+                id="phone"
+                type="tel"
+                formControlName="phone"
+                placeholder="Enter phone number"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength="11"
+                [attr.aria-invalid]="phone.invalid && phone.touched ? 'true' : 'false'"
+                [attr.aria-describedby]="phone.invalid ? 'phoneError' : null"
+              />
+
+              <small
+                id="phoneError"
+                class="error-msg"
+                aria-live="polite"
+                *ngIf="phone.touched && phone.hasError('required')"
+              >
+                Phone number is required.
+              </small>
+
+              <small
+                class="error-msg"
+                aria-live="polite"
+                *ngIf="phone.touched && phone.hasError('pattern')"
+              >
+                Please enter a valid 11-digit Egyptian phone number.
+              </small>
+            </div>
+          </div>
+
+          <div class="form-group full">
+            <label for="message">Your Message</label>
+
+            <textarea
+              id="message"
+              formControlName="message"
+              placeholder="Write your message here..."
+              rows="7"
+              [attr.aria-invalid]="message.invalid && message.touched ? 'true' : 'false'"
+              [attr.aria-describedby]="message.invalid ? 'messageError' : null"
+            ></textarea>
+
+            <small
+              id="messageError"
+              class="error-msg"
+              aria-live="polite"
+              *ngIf="message.touched && message.hasError('required')"
+            >
+              Message is required.
+            </small>
+
+            <small
+              class="error-msg"
+              aria-live="polite"
+              *ngIf="message.touched && message.hasError('minlength')"
+            >
+              Message must be at least 10 characters.
+            </small>
+          </div>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="loading"
+            [attr.aria-disabled]="loading ? 'true' : 'false'"
+          >
+            <span *ngIf="!loading">Send Message</span>
+            <span *ngIf="loading">Sending...</span>
+
+            <svg viewBox="0 0 24 24" aria-hidden="true" *ngIf="!loading">
+              <path
+                d="M5 12h14m-6-6 6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <span class="btn-loader" *ngIf="loading"></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

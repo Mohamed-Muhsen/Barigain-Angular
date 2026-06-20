@@ -1,0 +1,408 @@
+<app-navbar></app-navbar>
+
+<main class="cart-page">
+  <section class="cart-hero" aria-labelledby="cartHeading">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+
+    <div class="cart-hero-content">
+      <span class="section-eyebrow">
+        <span class="badge-dot"></span>
+        Shopping Cart
+      </span>
+
+      <h1 id="cartHeading">
+        Your <span>Cart</span>
+      </h1>
+
+      <p>
+        Review your selected Barigain products, update quantities and complete
+        your order in a smooth checkout experience.
+      </p>
+    </div>
+  </section>
+
+  <section class="cart-section">
+    <div class="cart-container">
+      <div class="cart-header">
+        <div>
+          <span class="section-eyebrow small">
+            <span class="badge-dot"></span>
+            Order Details
+          </span>
+
+          <h2 class="section-title">Shopping Cart</h2>
+        </div>
+
+        <div class="totals-inline">
+          <span class="pill">
+            Subtotal: {{ (subtotal$ | async) | currency:'EGP' }}
+          </span>
+
+          <span class="pill pill-strong">
+            Final: {{ (finalTotal$ | async) | currency:'EGP' }}
+          </span>
+        </div>
+      </div>
+
+      <div
+        *ngIf="((cartItems$ | async) || []).length === 0"
+        class="empty-cart"
+        aria-live="polite"
+      >
+        <div class="empty-icon">
+          <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+        </div>
+
+        <h3>Your cart is empty</h3>
+        <p>Start adding your favorite Barigain products to continue.</p>
+
+        <a routerLink="/product" class="btn primary empty-btn">
+          Explore Products
+        </a>
+      </div>
+
+      <ng-container *ngIf="(cartItems$ | async) as cartItems">
+        <div *ngIf="cartItems.length > 0" class="cart-grid">
+          <div class="card products-card">
+            <div class="table-wrap">
+              <table class="cart-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr *ngFor="let item of cartItems; let i = index; trackBy: trackById">
+                    <td>{{ i + 1 }}</td>
+
+                    <td class="image-col">
+                      <img
+                        [src]="item.image"
+                        [alt]="item.productName"
+                        width="85"
+                        height="85"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </td>
+
+                    <td class="prod-name">
+                      {{ item.productName }}
+                    </td>
+
+                    <td>
+                      {{ item.price | currency:'EGP' }}
+                    </td>
+
+                    <td>
+                      <div class="qty-control" role="group" aria-label="Quantity controls">
+                        <button
+                          class="qty-btn"
+                          type="button"
+                          (mousedown)="$event.preventDefault()"
+                          (click)="decrease(item)"
+                          [disabled]="isUpdating(item.id)"
+                          aria-label="Decrease"
+                        >
+                          −
+                        </button>
+
+                        <input
+                          class="qty-input"
+                          [value]="item.quantity"
+                          readonly
+                          inputmode="numeric"
+                          aria-label="Quantity"
+                        />
+
+                        <button
+                          class="qty-btn"
+                          type="button"
+                          (mousedown)="$event.preventDefault()"
+                          (click)="increase(item)"
+                          [disabled]="isUpdating(item.id)"
+                          aria-label="Increase"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </td>
+
+                    <td class="item-total">
+                      {{ (item.price * (item.quantity || 1)) | currency:'EGP' }}
+                    </td>
+
+                    <td>
+                      <button
+                        class="btn-icon danger"
+                        type="button"
+                        (click)="removeItem(item.id)"
+                        aria-label="Remove item"
+                      >
+                        <i class="fa fa-trash" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="actions-row">
+              <button class="btn ghost" type="button" (click)="clearCart()">
+                Clear Cart
+              </button>
+
+              <button
+                class="btn primary"
+                type="button"
+                (click)="openOrderModal()"
+                [disabled]="cartItems.length === 0"
+              >
+                Buy Now
+              </button>
+            </div>
+          </div>
+
+          <aside class="card summary" aria-label="Order summary">
+            <h3>Order Summary</h3>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong>{{ (subtotal$ | async) | currency:'EGP' }}</strong>
+            </div>
+
+            <ng-container *ngIf="(promoDiscount$ | async) as discount">
+  <div *ngIf="discount > 0" class="summary-row discount">
+    <span>Promo Discount</span>
+    <strong>-{{ discount | currency:'EGP' }}</strong>
+  </div>
+</ng-container>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row total">
+              <span>Final Total</span>
+              <strong>{{ (finalTotal$ | async) | currency:'EGP' }}</strong>
+            </div>
+
+            <button
+              class="btn block primary"
+              type="button"
+              (click)="openOrderModal()"
+              [disabled]="cartItems.length === 0"
+            >
+              Proceed to Checkout
+            </button>
+          </aside>
+        </div>
+      </ng-container>
+    </div>
+  </section>
+
+  <div *ngIf="showOrderForm" class="modal-backdrop" (click)="closeOrderModal()">
+    <div class="modal" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="modal-icon">
+            <i class="fa fa-receipt" aria-hidden="true"></i>
+          </span>
+
+          <div>
+            <h3>Confirm Order</h3>
+            <p>Complete your delivery details.</p>
+          </div>
+        </div>
+
+        <button
+          class="btn-icon round"
+          type="button"
+          (click)="closeOrderModal()"
+          aria-label="Close"
+        >
+          <i class="fa fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form (ngSubmit)="submitOrder(orderForm)" #orderForm="ngForm" novalidate>
+        <div class="modal-body">
+          <div class="grid-2">
+            <input
+              class="input"
+              placeholder="Name"
+              required
+              [(ngModel)]="order.name"
+              name="name"
+            />
+
+  <input
+  class="input"
+  type="email"
+  placeholder="Email"
+  required
+  [(ngModel)]="order.email"
+  (ngModelChange)="onEmailChanged()"
+  name="email"
+/>
+
+            <input
+              class="input"
+              placeholder="Phone 1"
+              required
+              [(ngModel)]="order.phone1"
+              name="phone1"
+            />
+
+            <input
+              class="input"
+              placeholder="Phone 2"
+              [(ngModel)]="order.phone2"
+              name="phone2"
+            />
+
+            <input
+              class="input"
+              placeholder="Address"
+              required
+              [(ngModel)]="order.address"
+              name="address"
+            />
+
+            <input
+              class="input"
+              placeholder="City"
+              required
+              [(ngModel)]="order.city"
+              name="city"
+            />
+
+            <input
+              class="input"
+              placeholder="Country"
+              required
+              [(ngModel)]="order.country"
+              name="country"
+            />
+          </div>
+
+ <div class="promo-in-modal">
+  <label class="promo-toggle">
+    <input
+      type="checkbox"
+      [ngModel]="usePromo"
+      (ngModelChange)="onUsePromoChanged($event)"
+      name="usePromo"
+      [disabled]="isSubmitting"
+    />
+    <span>I have a promo code</span>
+  </label>
+
+  <div
+    *ngIf="usePromo"
+    class="promo-check-box"
+    [class.is-valid]="promoStatus === 'valid'"
+    [class.is-invalid]="promoStatus === 'invalid'"
+  >
+    <div class="promo-input-row">
+      <div class="promo-input-wrap">
+        <input
+          class="input promo-input"
+          placeholder="Promo code"
+          [ngModel]="promoCode"
+          (ngModelChange)="onPromoCodeChanged($event)"
+          name="promoCode"
+          autocomplete="off"
+          [disabled]="isSubmitting || promoStatus === 'checking'"
+        />
+
+        <span
+          *ngIf="promoStatus === 'valid'"
+          class="promo-valid-icon"
+          aria-label="Promo valid"
+        >
+          <i class="fa fa-check" aria-hidden="true"></i>
+        </span>
+
+        <span
+          *ngIf="promoStatus === 'checking'"
+          class="promo-loader"
+          aria-hidden="true"
+        ></span>
+      </div>
+
+      <button
+        class="btn verify-btn"
+        type="button"
+        (click)="verifyPromoCode()"
+        [disabled]="
+          isSubmitting || promoStatus === 'checking' || !promoCode.trim()
+        "
+        [class.verified]="promoStatus === 'valid'"
+      >
+        <ng-container [ngSwitch]="promoStatus">
+          <span *ngSwitchCase="'checking'">Checking...</span>
+          <span *ngSwitchCase="'valid'">Verified</span>
+          <span *ngSwitchDefault>Verify</span>
+        </ng-container>
+      </button>
+    </div>
+
+    <small
+      class="promo-feedback"
+      [class.success]="promoStatus === 'valid'"
+      [class.error]="promoStatus === 'invalid'"
+    >
+      {{
+        promoMessage ||
+          'Press Verify to apply your promo discount before submitting.'
+      }}
+    </small>
+  </div>
+</div>
+
+<div class="preview">
+  <div>
+    <span>Subtotal</span>
+    <strong>{{ (subtotal$ | async) | currency:'EGP' }}</strong>
+  </div>
+
+  <ng-container *ngIf="(promoDiscount$ | async) as discount">
+    <div *ngIf="discount > 0" class="discount">
+      <span>Promo Discount</span>
+      <strong>-{{ discount | currency:'EGP' }}</strong>
+    </div>
+  </ng-container>
+
+  <div class="final">
+    <span>Final</span>
+    <strong>{{ (finalTotal$ | async) | currency:'EGP' }}</strong>
+  </div>
+
+  <div *ngIf="usePromo && promoStatus === 'valid'" class="promo-chip small">
+    Promo applied: {{ verifiedPromoCode }}
+  </div>
+</div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn ghost" (click)="closeOrderModal()">
+            Cancel
+          </button>
+
+<button type="submit" class="btn primary" [disabled]="isSubmitting">
+  {{ isSubmitting ? 'Submitting...' : 'Submit Order' }}
+</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

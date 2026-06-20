@@ -1,0 +1,342 @@
+<app-navbar></app-navbar>
+
+<main class="products-page">
+  <section class="products-hero" role="region" aria-label="Products page banner">
+    <div class="hero-orb hero-orb-one"></div>
+    <div class="hero-orb hero-orb-two"></div>
+
+    <div class="products-hero-content">
+      <span class="section-eyebrow">
+        <span class="badge-dot"></span>
+        Our Products
+      </span>
+
+      <h1>
+        Explore <span>Barigain</span> Products
+      </h1>
+
+      <p>
+        Discover clean, tasty and premium protein bars made to fuel your day
+        and support your active lifestyle.
+      </p>
+    </div>
+  </section>
+
+  <section class="products-section" aria-labelledby="productsHeading">
+    <div class="products-container">
+      <div class="mobile-filter-bar">
+        <button
+          type="button"
+          class="filter-toggle"
+          (click)="toggleFilterPanel()"
+          [attr.aria-expanded]="isFilterOpen"
+          aria-controls="mobileInlinePanel"
+        >
+          <i class="fas fa-sliders-h" aria-hidden="true"></i>
+          <span>Filters &amp; Search</span>
+          <i
+            class="fas fa-chevron-down chevron"
+            [class.open]="isFilterOpen"
+            aria-hidden="true"
+          ></i>
+        </button>
+      </div>
+
+      <div
+        id="mobileInlinePanel"
+        class="mobile-filter-inline"
+        [class.open]="isFilterOpen"
+        role="region"
+        [attr.aria-hidden]="!isFilterOpen"
+      >
+        <div class="filter-inline-panel">
+          <ng-container *ngTemplateOutlet="filterContent"></ng-container>
+        </div>
+      </div>
+
+      <div class="products-layout">
+        <aside class="product-left" aria-label="Product filters">
+          <div class="filter-sidebar">
+            <ng-container *ngTemplateOutlet="filterContent"></ng-container>
+          </div>
+        </aside>
+
+        <div class="product-right">
+          <div class="products-head">
+            <div>
+              <span class="section-eyebrow small">
+                <span class="badge-dot"></span>
+                Collection
+              </span>
+
+              <h2 id="productsHeading">
+                Product <span>List</span>
+              </h2>
+
+              <p>
+                Choose your favorite product and add it to your cart in one
+                click.
+              </p>
+            </div>
+
+            <div class="results-count">
+              {{ filteredProducts.length }} Products
+            </div>
+          </div>
+
+          <div class="empty-products" *ngIf="filteredProducts.length === 0">
+            <div class="empty-icon">
+              <i class="fas fa-box-open" aria-hidden="true"></i>
+            </div>
+
+            <h3>No products found</h3>
+            <p>Try changing your search or filters.</p>
+
+            <button type="button" class="btn btn-secondary" (click)="resetFilters()">
+              Reset Filters
+            </button>
+          </div>
+
+          <div class="product-cards" *ngIf="filteredProducts.length > 0">
+            <article
+              class="product-card"
+              *ngFor="let product of filteredProducts; trackBy: trackByProductId"
+              [class.unavailable]="isBlocked(product)"
+            >
+              <div class="card-image">
+                <span
+                  class="ribbon"
+                  [ngClass]="{
+                    available: product.status === 'Available',
+                    out: product.status === 'OutOfStock',
+                    soon: product.status === 'Soon'
+                  }"
+                >
+                  {{ displayStatus(product.status) }}
+                </span>
+
+                <img [src]="product.image" [alt]="product.name" loading="lazy" />
+              </div>
+
+              <div class="card-info">
+                <span class="product-kicker">Barigain Product</span>
+
+                <h3 [title]="product.name">
+                  {{ product.name }}
+                </h3>
+
+                <p class="description" [title]="product.description">
+                  {{ product.description || 'Premium healthy protein bar.' }}
+                </p>
+
+                <div class="product-meta">
+                  <p>
+                    <span>Price</span>
+                    <strong>{{ product.price }} EGP</strong>
+                  </p>
+
+                  <p>
+                    <span>Size</span>
+                    <strong>{{ product.productSize || 'N/A' }}</strong>
+                  </p>
+                </div>
+
+                <div class="card-buttons">
+                  <button
+                    type="button"
+                    class="btn-cart"
+                    [disabled]="isBlocked(product)"
+                    [ngClass]="{ disabled: isBlocked(product) }"
+                    (click)="addToCart(product)"
+                  >
+                    Add to Cart
+                  </button>
+
+                  <button type="button" class="btn-details" (click)="openModal(product)">
+                    View Details
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #filterContent>
+        <div class="filter-head">
+          <h3>Filters</h3>
+          <button type="button" (click)="resetFilters()">Reset</button>
+        </div>
+
+        <div class="search-box">
+          <i class="fas fa-search" aria-hidden="true"></i>
+
+          <input
+            type="text"
+            placeholder="Search products"
+            [(ngModel)]="searchTerm"
+            (input)="applyFilters()"
+            aria-label="Search products"
+          />
+        </div>
+
+        <div class="filter-section">
+          <h4>
+            <i class="fas fa-vials" aria-hidden="true"></i>
+            Type
+          </h4>
+
+          <label *ngFor="let type of allTypes">
+            <input
+              type="checkbox"
+              [checked]="isFilterSelected('type', type)"
+              (change)="toggleFilter('type', type)"
+            />
+            <span>{{ type }}</span>
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h4>
+            <i class="fas fa-ruler-combined" aria-hidden="true"></i>
+            Size
+          </h4>
+
+          <label *ngFor="let size of allSizes">
+            <input
+              type="checkbox"
+              [checked]="isFilterSelected('size', size)"
+              (change)="toggleFilter('size', size)"
+            />
+            <span>{{ size }}</span>
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h4>
+            <i class="fas fa-box" aria-hidden="true"></i>
+            Availability
+          </h4>
+
+          <label *ngFor="let status of allAvailability">
+            <input
+              type="checkbox"
+              [checked]="isFilterSelected('availability', status)"
+              (change)="toggleFilter('availability', status)"
+            />
+            <span>{{ displayStatus(status) }}</span>
+          </label>
+        </div>
+
+        <div class="filter-section">
+          <h4>
+            <i class="fas fa-money-bill-wave" aria-hidden="true"></i>
+            Price
+          </h4>
+
+          <label class="radio">
+            <input
+              type="radio"
+              name="priceSort"
+              [checked]="priceSort === 'low'"
+              (change)="setPriceSort('low')"
+            />
+            <span>Low to High</span>
+          </label>
+
+          <label class="radio">
+            <input
+              type="radio"
+              name="priceSort"
+              [checked]="priceSort === 'high'"
+              (change)="setPriceSort('high')"
+            />
+            <span>High to Low</span>
+          </label>
+        </div>
+
+        <button
+          class="apply-filters-btn only-mobile"
+          type="button"
+          (click)="toggleFilterPanel(false)"
+        >
+          Apply &amp; Close
+        </button>
+      </ng-template>
+    </div>
+  </section>
+</main>
+
+<div
+  class="modal-backdrop"
+  *ngIf="selectedProduct"
+  (click)="closeModal()"
+>
+  <div
+    class="modal-content"
+    (click)="$event.stopPropagation()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <button
+      type="button"
+      class="modal-close"
+      (click)="closeModal()"
+      aria-label="Close product details"
+    >
+      ×
+    </button>
+
+    <div class="modal-grid">
+      <div class="modal-image">
+        <img [src]="selectedProduct.image" [alt]="selectedProduct.name" />
+      </div>
+
+      <div class="modal-info">
+        <span class="section-eyebrow small">
+          <span class="badge-dot"></span>
+          Product Details
+        </span>
+
+        <h2>{{ selectedProduct.name }}</h2>
+
+        <p class="modal-description">
+          {{ selectedProduct.description || 'Premium healthy protein bar.' }}
+        </p>
+
+        <div class="details-list">
+          <p>
+            <span>Type</span>
+            <strong>{{ selectedProduct.productType || 'N/A' }}</strong>
+          </p>
+
+          <p>
+            <span>Size</span>
+            <strong>{{ selectedProduct.productSize || 'N/A' }}</strong>
+          </p>
+
+          <p>
+            <span>Price</span>
+            <strong>{{ selectedProduct.price }} EGP</strong>
+          </p>
+
+          <p>
+            <span>Status</span>
+            <strong>{{ displayStatus(selectedProduct.status) }}</strong>
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="modal-cart-btn"
+          [disabled]="isBlocked(selectedProduct)"
+          (click)="addToCart(selectedProduct)"
+        >
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

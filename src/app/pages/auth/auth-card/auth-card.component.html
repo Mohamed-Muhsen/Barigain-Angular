@@ -1,0 +1,279 @@
+<div class="auth-shell">
+  <button type="button" class="page-close" (click)="goHome()" aria-label="Go home">
+    <i class="fa fa-xmark" aria-hidden="true"></i>
+  </button>
+
+  <div class="auth-flip-container" [class.flipped]="!showLogin">
+    <!-- Login -->
+    <section class="flip-card front" aria-label="Login form">
+      <div class="form-section">
+        <span class="section-eyebrow">
+          <span class="badge-dot"></span>
+          Welcome Back
+        </span>
+
+        <h2 class="title" tabindex="0">Login</h2>
+
+        <p class="subtitle">
+          Sign in to continue shopping and manage your Barigain account.
+        </p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" autocomplete="on" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+
+            <input
+              id="loginEmail"
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email"
+              class="inputo"
+              autocomplete="email"
+              required
+            />
+
+            <p class="field-error" *ngIf="isInvalid('email', loginForm)">
+              {{ getError('email', loginForm) }}
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+
+            <div class="password-wrapper">
+              <input
+                id="loginPassword"
+                [type]="showPasswordLogin ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="Enter your password"
+                class="inputo"
+                autocomplete="current-password"
+                required
+              />
+
+              <button
+                type="button"
+                aria-label="Show or hide password"
+                [attr.aria-pressed]="showPasswordLogin"
+                (click)="togglePassword('login')"
+                class="eye-btn"
+              >
+                <i class="fa" [ngClass]="showPasswordLogin ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </button>
+            </div>
+
+            <p class="field-error" *ngIf="isInvalid('password', loginForm)">
+              {{ getError('password', loginForm) }}
+            </p>
+          </div>
+
+          <p class="form-global-error" aria-live="assertive" *ngIf="submitted && loginForm.invalid">
+            Please fill in all required fields.
+          </p>
+
+          <p class="error" *ngIf="error && showLogin" aria-live="assertive" role="alert">
+            {{ error }}
+          </p>
+
+          <button class="submit-btn" type="submit" [disabled]="loginForm.invalid || loading" [attr.aria-busy]="loading">
+            <span *ngIf="loading" class="loader" aria-hidden="true"></span>
+            <span *ngIf="!loading">Sign In</span>
+          </button>
+        </form>
+
+        <p class="forgot-password">
+          <a routerLink="/auth/forgot-password">Forgot Password?</a>
+        </p>
+
+        <p class="switch-text">
+          Don’t have an account?
+          <button type="button" class="link-btn" (click)="toggle()">Sign Up</button>
+        </p>
+      </div>
+
+      <div class="image-section" aria-hidden="true">
+        <div class="image-content">
+          <span class="brand-pill">Barigain</span>
+          <h3>Fuel your day with the best protein.</h3>
+          <p>Healthy snacks, smooth shopping, and exclusive offers.</p>
+
+          <div class="img-wrapper">
+            <img src="assets/images/newlogowhite.png" alt="" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Signup -->
+    <section class="flip-card back" aria-label="Signup form">
+      <div class="image-section" aria-hidden="true">
+        <div class="image-content">
+          <span class="brand-pill">Join Barigain</span>
+          <h3>Create your account and start your journey.</h3>
+          <p>Save your cart, place orders, and receive updates.</p>
+
+          <div class="img-wrapper">
+            <img src="assets/images/newlogowhite.png" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <span class="section-eyebrow">
+          <span class="badge-dot"></span>
+          Create Account
+        </span>
+
+        <h2 class="title" tabindex="0">Sign Up</h2>
+
+        <p class="subtitle">
+          Create a new account to enjoy the full Barigain experience.
+        </p>
+
+        <form [formGroup]="signForm" (ngSubmit)="onSignup()" autocomplete="on" novalidate>
+          <div class="row">
+            <div class="form-group">
+              <label for="signFirstName">First Name</label>
+              <input
+                id="signFirstName"
+                formControlName="firstName"
+                placeholder="First name"
+                autocomplete="given-name"
+                required
+              />
+
+              <p class="field-error" *ngIf="isInvalid('firstName', signForm)">
+                {{ getError('firstName', signForm) }}
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label for="signLastName">Last Name</label>
+              <input
+                id="signLastName"
+                formControlName="lastName"
+                placeholder="Last name"
+                autocomplete="family-name"
+                required
+              />
+
+              <p class="field-error" *ngIf="isInvalid('lastName', signForm)">
+                {{ getError('lastName', signForm) }}
+              </p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signEmail">Email</label>
+            <input
+              id="signEmail"
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              required
+            />
+
+            <p class="field-error" *ngIf="isInvalid('email', signForm)">
+              {{ getError('email', signForm) }}
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="signPassword">Password</label>
+
+            <div class="password-wrapper">
+              <input
+                id="signPassword"
+                [type]="showPasswordSignup ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="Password"
+                autocomplete="new-password"
+                required
+              />
+
+              <button
+                type="button"
+                aria-label="Show or hide password"
+                [attr.aria-pressed]="showPasswordSignup"
+                (click)="togglePassword('signup')"
+                class="eye-btn"
+              >
+                <i class="fa" [ngClass]="showPasswordSignup ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </button>
+            </div>
+
+            <p class="field-error" *ngIf="isInvalid('password', signForm)">
+              {{ getError('password', signForm) }}
+            </p>
+
+            <small class="password-hint">
+              Password must include uppercase letter, number and special character.
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="signConfirmPassword">Confirm Password</label>
+
+            <div class="password-wrapper">
+              <input
+                id="signConfirmPassword"
+                [type]="showPasswordSignupConfirm ? 'text' : 'password'"
+                formControlName="confirmPassword"
+                placeholder="Confirm password"
+                autocomplete="new-password"
+                required
+              />
+
+              <button
+                type="button"
+                aria-label="Show or hide confirm password"
+                [attr.aria-pressed]="showPasswordSignupConfirm"
+                (click)="togglePassword('signupConfirm')"
+                class="eye-btn"
+              >
+                <i class="fa" [ngClass]="showPasswordSignupConfirm ? 'fa-eye-slash' : 'fa-eye'"></i>
+              </button>
+            </div>
+
+            <p class="field-error" *ngIf="isInvalid('confirmPassword', signForm)">
+              {{ getError('confirmPassword', signForm) }}
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="signGender">Gender</label>
+
+            <select id="signGender" formControlName="gender" required>
+              <option value="" disabled hidden>Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+
+            <p class="field-error" *ngIf="isInvalid('gender', signForm)">
+              {{ getError('gender', signForm) }}
+            </p>
+          </div>
+
+          <p class="form-global-error" *ngIf="submitted && signForm.invalid" aria-live="polite">
+            Please fill in all required fields.
+          </p>
+
+          <p class="error" *ngIf="error && !showLogin" aria-live="assertive" role="alert">
+            {{ error }}
+          </p>
+
+          <button class="submit-btn" type="submit" [disabled]="signForm.invalid || loading" [attr.aria-busy]="loading">
+            <span *ngIf="loading" class="loader" aria-hidden="true"></span>
+            <span *ngIf="!loading">Sign Up</span>
+          </button>
+
+          <p class="switch-text">
+            Already have an account?
+            <button type="button" class="link-btn" (click)="toggle()">Sign In</button>
+          </p>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

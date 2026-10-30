@@ -39,6 +39,10 @@
             Subtotal: {{ (subtotal$ | async) | currency:'EGP' }}
           </span>
 
+          <span class="pill">
+            Delivery: {{ deliveryFee | currency:'EGP' }}
+          </span>
+
           <span class="pill pill-strong">
             Final: {{ (finalTotal$ | async) | currency:'EGP' }}
           </span>
@@ -185,6 +189,11 @@
     <strong>-{{ discount | currency:'EGP' }}</strong>
   </div>
 </ng-container>
+
+            <div class="summary-row">
+              <span>Delivery</span>
+              <strong>{{ deliveryFee | currency:'EGP' }}</strong>
+            </div>
 
             <div class="summary-divider"></div>
 

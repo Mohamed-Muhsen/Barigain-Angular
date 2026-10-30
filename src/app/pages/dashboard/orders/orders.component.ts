@@ -28,6 +28,8 @@ type DatePreset = 'all' | 'today' | '7d' | '30d';
   styleUrls: ['./orders.component.css'],
 })
 export class OrdersComponent implements OnInit, OnDestroy {
+  readonly deliveryFee = 100;
+
   isSidebarClosed = false;
 
   userName: string | null = null;
@@ -79,7 +81,7 @@ export class OrdersComponent implements OnInit, OnDestroy {
 
   get totalRevenue(): number {
     return this.filteredOrders.reduce(
-      (sum, order) => sum + Number(order.totalPrice || 0),
+      (sum, order) => sum + this.getOrderTotalWithDelivery(order),
       0
     );
   }
@@ -395,7 +397,8 @@ export class OrdersComponent implements OnInit, OnDestroy {
           Date: order.createdAt ? new Date(order.createdAt).toLocaleString() : '',
           'Promo Code': order.promoCode || 'No promo',
           'Discount Amount': Number(order.discountAmount || 0),
-          'Total Price': Number(order.totalPrice || 0),
+          'Delivery Fee': this.deliveryFee,
+          'Total Price': this.getOrderTotalWithDelivery(order),
           Status: this.displayStatus(order.status),
           'Items Count': order.orderItems?.length || 0,
           Products: this.getProductsExportText(order),
@@ -465,6 +468,10 @@ export class OrdersComponent implements OnInit, OnDestroy {
   closeModal(): void {
     this.selectedOrder = null;
     this.selectedOrderNumber = 0;
+  }
+
+  getOrderTotalWithDelivery(order: Order): number {
+    return Number(order.totalPrice || 0) + this.deliveryFee;
   }
 
   displayStatus(status?: string): string {

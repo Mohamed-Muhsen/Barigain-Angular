@@ -14,6 +14,7 @@ export class CartService {
   private cartItemsSubject = new BehaviorSubject<CartItem[]>([]);
   private itemCountSubject = new BehaviorSubject<number>(0);
   private readonly USED_PROMOS_KEY = 'barigain_used_promo_codes';
+  private readonly DELIVERY_FEE = 100;
 
   cartItems$ = this.cartItemsSubject.asObservable();
   itemCount$ = this.itemCountSubject.asObservable();
@@ -197,7 +198,8 @@ createOrder(orderData: {
     country: orderData.country,
     promoCode: promoCode || null,
     subtotal,
-    totalPrice: subtotal,
+    deliveryFee: this.DELIVERY_FEE,
+    totalPrice: subtotal + this.DELIVERY_FEE,
     items: items.map((item) => ({
       productId: item.productId,
       productName: item.productName,

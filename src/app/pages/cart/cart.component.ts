@@ -25,6 +25,8 @@ export class CartComponent implements OnInit {
   subtotal$!: Observable<number>;
   finalTotal$!: Observable<number>;
 
+  readonly deliveryFee = 100;
+
   private readonly promoDiscountSubject = new BehaviorSubject<number>(0);
   readonly promoDiscount$ = this.promoDiscountSubject.asObservable();
 
@@ -67,7 +69,8 @@ export class CartComponent implements OnInit {
       this.promoDiscount$,
     ]).pipe(
       map(([subtotal, discount]) => {
-        return Math.max(0, subtotal - discount);
+        if (subtotal <= 0) return 0;
+        return Math.max(0, subtotal - discount) + this.deliveryFee;
       })
     );
   }
@@ -242,87 +245,87 @@ export class CartComponent implements OnInit {
       });
   }
 
-submitOrder(form?: NgForm): void {
-  if (this.isSubmitting) return;
+  submitOrder(form?: NgForm): void {
+    if (this.isSubmitting) return;
 
-  if (form?.invalid) {
-    form.control.markAllAsTouched();
+    if (form?.invalid) {
+      form.control.markAllAsTouched();
 
-    Swal.fire({
-      icon: 'warning',
-      title: 'Missing data',
-      text: 'Please complete all required fields.',
-      confirmButtonColor: '#0784c9',
-    });
+      Swal.fire({
+        icon: 'warning',
+        title: 'Missing data',
+        text: 'Please complete all required fields.',
+        confirmButtonColor: '#0784c9',
+      });
 
-    return;
+      return;
+    }
+
+    const cleanedPromoCode = (this.promoCode || '').trim();
+
+    const shouldApplyPromo =
+      this.usePromo &&
+      cleanedPromoCode &&
+      this.isPromoCodeVerified(cleanedPromoCode);
+
+    if (this.usePromo && cleanedPromoCode && !shouldApplyPromo) {
+      this.setPromoInvalid(
+        'Promo code is invalid or not verified. The order will be submitted without discount.'
+      );
+    }
+
+    if (this.usePromo && !cleanedPromoCode) {
+      this.resetPromoValidation(
+        'No promo code entered. The order will be submitted without discount.'
+      );
+    }
+
+    this.isSubmitting = true;
+    this.cdr.markForCheck();
+
+    const payload = {
+      ...this.order,
+      promoCode: shouldApplyPromo ? cleanedPromoCode : null,
+    };
+
+    this.cartService
+      .createOrder(payload)
+      .pipe(
+        take(1),
+        finalize(() => {
+          this.isSubmitting = false;
+          this.cdr.markForCheck();
+        })
+      )
+      .subscribe({
+        next: () => {
+          Swal.fire({
+            icon: 'success',
+            title: 'Success',
+            text: 'Your order has been successfully placed.',
+            confirmButtonColor: '#0784c9',
+            timer: 2000,
+          });
+
+          this.showOrderForm = false;
+          this.resetOrderData();
+          this.resetPromoAll();
+
+          this.cdr.markForCheck();
+        },
+        error: (err) => {
+          Swal.fire({
+            icon: 'error',
+            title: 'Error',
+            text:
+              err?.error ||
+              err?.message ||
+              'An error occurred while placing your order.',
+            confirmButtonColor: '#0784c9',
+          });
+        },
+      });
   }
-
-  const cleanedPromoCode = (this.promoCode || '').trim();
-
-  const shouldApplyPromo =
-    this.usePromo &&
-    cleanedPromoCode &&
-    this.isPromoCodeVerified(cleanedPromoCode);
-
-  if (this.usePromo && cleanedPromoCode && !shouldApplyPromo) {
-    this.setPromoInvalid(
-      'Promo code is invalid or not verified. The order will be submitted without discount.'
-    );
-  }
-
-  if (this.usePromo && !cleanedPromoCode) {
-    this.resetPromoValidation(
-      'No promo code entered. The order will be submitted without discount.'
-    );
-  }
-
-  this.isSubmitting = true;
-  this.cdr.markForCheck();
-
-  const payload = {
-    ...this.order,
-    promoCode: shouldApplyPromo ? cleanedPromoCode : null,
-  };
-
-  this.cartService
-    .createOrder(payload)
-    .pipe(
-      take(1),
-      finalize(() => {
-        this.isSubmitting = false;
-        this.cdr.markForCheck();
-      })
-    )
-    .subscribe({
-      next: () => {
-        Swal.fire({
-          icon: 'success',
-          title: 'Success',
-          text: 'Your order has been successfully placed.',
-          confirmButtonColor: '#0784c9',
-          timer: 2000,
-        });
-
-        this.showOrderForm = false;
-        this.resetOrderData();
-        this.resetPromoAll();
-
-        this.cdr.markForCheck();
-      },
-      error: (err) => {
-        Swal.fire({
-          icon: 'error',
-          title: 'Error',
-          text:
-            err?.error ||
-            err?.message ||
-            'An error occurred while placing your order.',
-          confirmButtonColor: '#0784c9',
-        });
-      },
-    });
-}
 
   private isPromoCodeVerified(code: string): boolean {
     return (

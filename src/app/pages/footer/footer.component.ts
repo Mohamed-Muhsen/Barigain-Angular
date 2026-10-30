@@ -48,29 +48,25 @@ export class FooterComponent {
     {
       label: 'Facebook',
       icon: 'fab fa-facebook-f',
-      url: 'https://www.facebook.com/p/barigain-61567769755725/',
+      url: 'https://www.facebook.com/profile.php?id=61578233467726&mibextid=ZbWKwL',
     },
     {
       label: 'Instagram',
       icon: 'fab fa-instagram',
       url: 'https://www.instagram.com/',
     },
-    {
-      label: 'LinkedIn',
-      icon: 'fab fa-linkedin-in',
-      url: 'https://www.linkedin.com/company/ai-powered-healthcare-solutions/',
-    },
+
     {
       label: 'WhatsApp',
       icon: 'fab fa-whatsapp',
-      url: 'https://wa.me/201553308298',
+      url: 'https://wa.me/201034604161',
     },
   ];
 
   contacts = {
-    email: 'info2barigaincare@gmail.com',
-    phone: '+20 155 330 8298',
-    phoneClean: '+201553308298',
+    email: 'Karimgawad1982@gmail.com',
+    phone: '+20 103 460 4161',
+    phoneClean: '+201034604161',
     address: 'Alexandria, Egypt',
   };
 

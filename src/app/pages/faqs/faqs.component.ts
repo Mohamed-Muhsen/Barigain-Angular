@@ -96,7 +96,7 @@ export class FAQsComponent {
       logo: `${this.ORIGIN}/assets/images/logo.png`,
       sameAs: [
         'https://x.com/barigain2025',
-        'https://www.facebook.com/people/Barigain/61578233467726/?mibextid=ZbWKwL'
+        'https://www.facebook.com/profile.php?id=61578233467726&mibextid=ZbWKwL'
       ],
       contactPoint: [{
         '@type': 'ContactPoint',

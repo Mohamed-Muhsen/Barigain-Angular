@@ -404,7 +404,7 @@
         </td>
 
         <td class="total-cell">
-          {{ order.totalPrice | number:'1.0-0' }} EGP
+          {{ getOrderTotalWithDelivery(order) | number:'1.0-0' }} EGP
         </td>
 <td>
   <span
@@ -496,8 +496,13 @@
       </article>
 
       <article>
+        <span>Delivery</span>
+        <strong>{{ deliveryFee | number:'1.0-0' }} EGP</strong>
+      </article>
+
+      <article>
         <span>Total</span>
-        <strong>{{ selectedOrder.totalPrice | number:'1.0-0' }} EGP</strong>
+        <strong>{{ getOrderTotalWithDelivery(selectedOrder) | number:'1.0-0' }} EGP</strong>
       </article>
       <article>
   <span>Promo Code</span>
@@ -569,7 +574,7 @@
     <div class="details-footer">
       <div>
         <span>Order Total</span>
-        <strong>{{ selectedOrder.totalPrice | number:'1.0-0' }} EGP</strong>
+        <strong>{{ getOrderTotalWithDelivery(selectedOrder) | number:'1.0-0' }} EGP</strong>
       </div>
 
       <button type="button" class="close-action" (click)="closeModal()">
